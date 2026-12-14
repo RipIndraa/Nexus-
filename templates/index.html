@@ -6,6 +6,90 @@
 <title>NEXUS — Personal Intelligence</title>
 
 <style>
+
+/* NEXUS TEXT CHAT INTERFACE */
+#chatArea {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#output.chat-messages {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 18px;
+    scroll-behavior: smooth;
+}
+
+.chat-message {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.chat-message.user {
+    align-items: flex-end;
+}
+
+.chat-message.assistant {
+    align-items: flex-start;
+}
+
+.chat-role {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #4F3F8C;
+}
+
+.chat-bubble {
+    max-width: min(80%, 680px);
+    padding: 13px 17px;
+    border-radius: 18px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.user .chat-bubble {
+    background: #CFE1E6;
+    color: #172033;
+    border-bottom-right-radius: 5px;
+}
+
+.chat-message.assistant .chat-bubble {
+    background: transparent;
+    color: inherit;
+    padding-left: 0;
+}
+
+.nexus-welcome {
+    margin: auto;
+    text-align: center;
+    color: inherit;
+}
+
+.nexus-welcome h2 {
+    font-size: 28px;
+}
+
+.nexus-welcome p {
+    opacity: .65;
+}
+
+@media(max-width:700px) {
+    .chat-bubble {
+        max-width: 92%;
+    }
+}
+
 :root {
     --bg: #33082A;
     --panel: #4F3F8C;
@@ -118,6 +202,28 @@ button, input { font: inherit; }
     font-size: 12px;
     padding: 8px 12px;
 }
+
+.recent-chat-item {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 3px 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.recent-chat-item:hover {
+    background: var(--panel2);
+}
+
 
 .settings-btn { margin-top: auto; }
 
@@ -481,6 +587,344 @@ h1, h2, h3, .brand-logo, #modeTitle {
 }
 
 /* No purple blocks outside the orb and selected controls */
+
+
+/* NEXUS CHAT SPACING */
+.chat-message {
+    gap: 3px !important;
+}
+
+.chat-role {
+    margin: 0 4px 2px;
+    line-height: 1.2;
+}
+
+.chat-bubble {
+    margin-top: 0;
+}
+
+
+/* ===== NEXUS PROFESSIONAL CHAT DESIGN ===== */
+
+#chatArea {
+    background: #E9E2F4 !important;
+    border-radius: 16px;
+}
+
+#output.chat-messages {
+    background: #E9E2F4 !important;
+    gap: 22px !important;
+    padding: 28px 24px !important;
+}
+
+.chat-message {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    max-width: 100%;
+}
+
+.chat-role {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    color: #292633 !important;
+    margin: 0 4px 2px !important;
+    line-height: 1.2 !important;
+}
+
+.chat-bubble {
+    max-width: min(80%, 680px) !important;
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    line-height: 1.65 !important;
+    font-size: 15px !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* User messages */
+.chat-message.user .chat-bubble {
+    background: #292633 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #292633 !important;
+    border-bottom-right-radius: 4px !important;
+}
+
+/* NEXUS responses */
+.chat-message.assistant .chat-bubble {
+    background: #FFFFFF !important;
+    color: #24212B !important;
+    border: 1px solid #DDD7E6 !important;
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    border-bottom-left-radius: 4px !important;
+}
+
+/* Welcome screen */
+.nexus-welcome {
+    color: #292633 !important;
+}
+
+.nexus-welcome h2 {
+    color: #292633 !important;
+}
+
+.nexus-welcome p {
+    color: #625C6C !important;
+}
+
+@media (max-width: 700px) {
+    .chat-bubble {
+        max-width: 92% !important;
+    }
+
+    #output.chat-messages {
+        padding: 20px 12px !important;
+    }
+}
+
+/* ===== END CHAT DESIGN ===== */
+
+
+/* NEXUS INDEPENDENT CHAT SCROLL */
+#chatArea {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#output.chat-messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+#output.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+#output.chat-messages::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+#output.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* NEXUS INDEPENDENT SIDEBAR AND CHAT SCROLL */
+
+html, body {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+body {
+    min-height: 0;
+}
+
+.sidebar {
+    height: 100vh !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    flex-shrink: 0;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+.response-area,
+#chatArea {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+}
+
+#output.chat-messages {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+#output.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+#output.chat-messages::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+
+/* ===== NEXUS FIXED APP LAYOUT ===== */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+.app {
+    display: flex !important;
+    width: 100%;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.sidebar {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    flex-shrink: 0;
+}
+
+.workspace {
+    height: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.topbar {
+    flex: 0 0 70px !important;
+}
+
+main {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    width: 100% !important;
+    max-width: 950px !important;
+    margin: 0 auto !important;
+    padding: 18px 25px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+}
+
+main > .intro.text-only {
+    flex-shrink: 0;
+    margin-bottom: 12px !important;
+}
+
+#chatArea,
+.response-area {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 0 auto 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+#output.chat-messages {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    width: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+.input-area {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 0 auto 8px !important;
+}
+
+.sidebar::-webkit-scrollbar,
+#output::-webkit-scrollbar {
+    width: 7px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+#output::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+body.voice-mode main {
+    overflow-y: auto !important;
+}
+
+body.voice-mode #chatArea {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 15px 12px 12px !important;
+    }
+
+    .sidebar {
+        height: 100dvh !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* ===== END FIXED APP LAYOUT ===== */
+
+
+.recent-chat-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+.recent-chat-row .recent-chat-item {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+.recent-chat-delete {
+    border: none;
+    background: transparent;
+    color: #8b8498;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 21px;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+.recent-chat-delete:hover {
+    background: #f1e5e8;
+    color: #b4233b;
+}
 
 </style>
 </head>
@@ -868,10 +1312,12 @@ h1, h2, h3, .brand-logo, #modeTitle {
             </div>
         </div>
 
-        <div class="response-area">
-            <div class="response-label" id="responseLabel">NEXUS RESPONSE</div>
-            <div class="response" id="output">
-                Hello. I'm NEXUS. What would you like to explore?
+        <div class="response-area" id="chatArea">
+            <div class="chat-messages" id="output">
+                <div class="nexus-welcome">
+                    <h2>What can I help with?</h2>
+                    <p>Your intelligence. One conversation away.</p>
+                </div>
             </div>
         </div>
 
@@ -912,13 +1358,18 @@ function toggleSidebar() {
 function newConversation() {
     if (typeof stopVoice === "function") stopVoice();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-    if (typeof history !== "undefined") history = [];
+
+    history = [];
+    chatMessages = [];
+    currentChatId = null;
+
     document.getElementById("output").innerText =
         "Hello. I'm NEXUS. What would you like to explore?";
     document.getElementById("responseLabel").innerText = "NEXUS RESPONSE";
     document.getElementById("message").value = "";
     document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
     if (typeof setStatus === "function") setStatus("READY WHEN YOU ARE");
+
     if (window.innerWidth <= 700) {
         document.getElementById("sidebar").classList.remove("mobile-open");
     }
@@ -945,37 +1396,148 @@ function setStatus(text, state = "") {
 
 let history = [];
 
-async function sendCommand(text) {
+let chatMessages = [];
+let currentChatId = null;
+let currentUser = null;
 
+async function refreshRecentChats() {
+    const list = document.getElementById("recentChats");
+    if (!list || !currentUser) return;
+    list.innerHTML = "";
+    try {
+        const chats = await window.NXSChatStore.listChats();
+        if (!chats.length) {
+            list.textContent = "No conversations yet";
+            return;
+        }
+
+        chats.forEach(chat => {
+            const row = document.createElement("div");
+            row.className = "recent-chat-row";
+
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "recent-chat-item";
+            item.textContent = chat.title || "New conversation";
+            item.onclick = () => openConversation(chat.id);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "recent-chat-delete";
+            remove.textContent = "×";
+            remove.title = "Delete conversation";
+
+            remove.onclick = async (event) => {
+                event.stopPropagation();
+
+                if (!confirm("Permanently delete this conversation?")) return;
+
+                try {
+                    await window.NXSChatStore.deleteChat(chat.id);
+
+                    if (currentChatId === chat.id) {
+                        currentChatId = null;
+                        chatMessages = [];
+                        history = [];
+                        document.getElementById("output").textContent =
+                            "Hello. I'm NEXUS. What would you like to explore?";
+                    }
+
+                    await refreshRecentChats();
+                } catch (error) {
+                    console.error("Delete error:", error);
+                    alert("Could not delete conversation.");
+                }
+            };
+
+            row.appendChild(item);
+            row.appendChild(remove);
+            list.appendChild(row);
+        });
+    } catch (error) {
+        console.error("Recent chats error:", error);
+    }
+}
+
+async function handleNXSAuthChange(user) {
+    currentUser = user || null;
+    await refreshRecentChats();
+}
+window.handleNXSAuthChange = handleNXSAuthChange;
+
+async function openConversation(chatId) {
+    if (!currentUser) return;
+    try {
+        const chat = await window.NXSChatStore.loadChat(chatId);
+        if (!chat) return;
+        currentChatId = chatId;
+        chatMessages = Array.isArray(chat.messages) ? chat.messages : [];
+        history = chatMessages.slice(-20);
+        const output = document.getElementById("output");
+        output.innerHTML = "";
+        chatMessages.forEach(m => addChatMessage(m.role, m.content));
+        if (!chatMessages.length) {
+            output.textContent = "Hello. I'm NEXUS. What would you like to explore?";
+        }
+    } catch (error) {
+        console.error("Open chat error:", error);
+    }
+}
+
+
+function addChatMessage(role, content) {
+    const output = document.getElementById("output");
+    const welcome = output.querySelector(".nexus-welcome");
+
+    if (welcome) welcome.remove();
+
+    const message = document.createElement("div");
+    message.className = "chat-message " + role;
+
+    const label = document.createElement("div");
+    label.className = "chat-role";
+    label.textContent = role === "user" ? "YOU" : "NEXUS";
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = content;
+
+    message.appendChild(label);
+    message.appendChild(bubble);
+    output.appendChild(message);
+
+    output.scrollTop = output.scrollHeight;
+    return bubble;
+}
+
+
+
+async function sendCommand(text) {
     const box = document.getElementById("message");
     const message = (text || box.value).trim();
 
     if (!message) return;
 
     box.value = "";
-
     stopRecognitionOnly();
 
-    document.getElementById("output").innerText =
-        "You: " + message;
+    addChatMessage("user", message);
 
-    document.getElementById("responseLabel").innerText =
-        "PROCESSING YOUR REQUEST";
-
-    document.getElementById("systemStatus").innerText =
-        "PROCESSING";
-
+    document.getElementById("systemStatus").innerText = "PROCESSING";
     setStatus("THINKING", "thinking");
 
-    try {
+    const thinkingBubble = addChatMessage("assistant", "Thinking...");
 
+    try {
         const response = await fetch("/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                message: message, history: history })
+                message: message,
+                history: history
+            })
         });
 
         const data = await response.json();
@@ -984,38 +1546,49 @@ async function sendCommand(text) {
             throw new Error(data.reply || "Server error.");
         }
 
-        const reply = data.reply ||
-            "I received an empty response.";
+        const reply = data.reply || "I received an empty response.";
+
         history.push({ role: "user", content: message });
         history.push({ role: "assistant", content: reply });
         history = history.slice(-20);
 
-        document.getElementById("output").innerText =
-            reply;
+        thinkingBubble.textContent = reply;
 
-        document.getElementById("responseLabel").innerText =
-            "NXS RESPONSE";
+        chatMessages.push(
+            { role: "user", content: message },
+            { role: "assistant", content: reply }
+        );
 
-        document.getElementById("systemStatus").innerText =
-            "SYSTEM ONLINE";
+        if (currentUser && window.NXSChatStore) {
+            try {
+                if (!currentChatId) {
+                    currentChatId = window.NXSChatStore.newChatId();
+                }
 
+                await window.NXSChatStore.saveChat(currentChatId, {
+                    title: chatMessages.find(m => m.role === "user")?.content?.slice(0, 60) || "New conversation",
+                    messages: chatMessages.slice(-100),
+                    updatedAt: Date.now()
+                });
+
+                await refreshRecentChats();
+            } catch (saveError) {
+                console.error("Chat save failed:", saveError);
+            }
+        }
+
+        document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
         setStatus("RESPONSE READY");
 
         speakInChunks(reply);
 
     } catch (error) {
-
         console.error("NXS ERROR:", error);
 
-        document.getElementById("output").innerText =
-            error.message || "Unable to connect to NXS.";
+        thinkingBubble.textContent =
+            error.message || "Unable to connect to NEXUS.";
 
-        document.getElementById("responseLabel").innerText =
-            "CONNECTION ERROR";
-
-        document.getElementById("systemStatus").innerText =
-            "SYSTEM ERROR";
-
+        document.getElementById("systemStatus").innerText = "SYSTEM ERROR";
         setStatus("CONNECTION FAILED");
     }
 }
@@ -1196,7 +1769,13 @@ import {
   getFirestore,
   doc,
   setDoc,
-  getDoc
+  getDoc,
+  collection,
+  getDocs,
+  query,
+  orderBy,
+  limit,
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1212,6 +1791,33 @@ const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 const googleProvider = new GoogleAuthProvider();
+onAuthStateChanged(auth, user => window.handleNXSAuthChange?.(user));
+
+
+window.NXSChatStore = {
+    newChatId() {
+        return doc(collection(db, "users", auth.currentUser.uid, "chats")).id;
+    },
+    async saveChat(chatId, data) {
+        const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
+        await setDoc(ref, data, { merge: true });
+    },
+    async listChats() {
+        const ref = collection(db, "users", auth.currentUser.uid, "chats");
+        const q = query(ref, orderBy("updatedAt", "desc"), limit(30));
+        const snap = await getDocs(q);
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+    async loadChat(chatId) {
+        const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
+        const snap = await getDoc(ref);
+        return snap.exists() ? snap.data() : null;
+    },
+    async deleteChat(chatId) {
+        const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
+        await deleteDoc(ref);
+    }
+};
 
 window.NXSAuth = {
   auth,
