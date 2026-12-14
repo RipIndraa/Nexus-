@@ -689,6 +689,48 @@ function stopVoice() {
 }
 
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
+  import {
+    getFirestore
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC2tagPCY0wc_2JuG7xU4gI3bBGZr7KtDs",
+    authDomain: "gen-lang-client-0133111891.firebaseapp.com",
+    projectId: "gen-lang-client-0133111891",
+    storageBucket: "gen-lang-client-0133111891.firebasestorage.app",
+    messagingSenderId: "573201742389",
+    appId: "1:573201742389:web:7755e302d30c15c488cf7c"
+  };
+
+  const firebaseApp = initializeApp(firebaseConfig);
+  const auth = getAuth(firebaseApp);
+  const db = getFirestore(firebaseApp);
+  const googleProvider = new GoogleAuthProvider();
+
+  window.NXSAuth = {
+    auth,
+    db,
+    googleProvider,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  };
+
+  console.log("NXS Firebase connected");
+</script>
 </body>
 </html>
