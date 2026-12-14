@@ -309,40 +309,16 @@ main {
     position: relative;
 }
 
-.orb-ring {
-    position: absolute;
-    width: 205px;
-    height: 205px;
-    border: 1px solid #8270d955;
-    border-radius: 50%;
-}
 
-.orb-ring.second {
-    width: 170px;
-    height: 170px;
-    border-color: #a99aff44;
-}
 
-.orb {
-    width: 118px;
-    height: 118px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #b6a8ff, #6652bd 65%, #30265e);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 36px;
-    box-shadow: 0 0 55px #8270d955;
-}
 
-.orb.listening { animation: pulse 1.4s infinite; }
-.orb.thinking { animation: pulse 1.8s infinite; }
 
-.orb-container.active .orb-ring {
-    animation: rotate 9s linear infinite;
-    border-color: #a99aff99;
-}
+
+
+
+
+
+.orb-container.active 
 
 @keyframes rotate { to { transform: rotate(360deg); } }
 @keyframes pulse {
@@ -540,9 +516,7 @@ input::placeholder, textarea::placeholder {
     color: rgba(51, 8, 42, 0.65) !important;
 }
 
-.voice-only .orb {
-    background-image: none;
-}
+.voice-only 
 
 
 /* NEXUS COSMIC REFINEMENT V2 */
@@ -933,6 +907,264 @@ body.voice-mode #chatArea {
     color: #b4233b;
 }
 
+
+/* ===== NEXUS SPECTRUM ===== */
+.orb-container {
+    width:280px;height:280px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    margin:35px auto;isolation:isolate;
+}
+.orb-ring {
+    position:absolute;width:245px;height:245px;border-radius:50%;
+    border:2px solid transparent;
+    background:linear-gradient(#111426,#111426) padding-box,
+    conic-gradient(from 0deg,#7657ff,#00cfff,#ff65cf,#7657ff) border-box;
+    animation:spectrumRotate 7s linear infinite;
+    filter:drop-shadow(0 0 12px #795cff);
+}
+.orb-ring.second {
+    width:210px;height:210px;opacity:.65;
+    animation:spectrumRotate 5s linear infinite reverse;
+}
+.orb {
+    width:155px;height:155px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    background:
+    radial-gradient(circle at 35% 30%,#a8eaff,transparent 25%),
+    radial-gradient(circle at 70% 65%,#d34cff,transparent 38%),
+    radial-gradient(circle at 40% 75%,#245cff,transparent 45%),#17142e;
+    box-shadow:0 0 25px #7657ff,0 0 65px #543dca,inset 0 0 25px #a88aff;
+    animation:spectrumFloat 4s ease-in-out infinite;
+}
+.orb span {
+    font-size:42px;font-weight:300;color:white;
+    text-shadow:0 0 20px white;z-index:2;
+}
+.orb::before,.orb::after {
+    content:"";position:absolute;inset:-50%;
+    background:conic-gradient(transparent,#00d9ff,#a855f7,#ff65cf,transparent 65%);
+    animation:spectrumRotate 4s linear infinite;opacity:.75;
+}
+.orb::after {animation-duration:6s;filter:blur(18px);opacity:.55;}
+.orb.listening {animation:spectrumListen 1.3s ease-in-out infinite;}
+.orb.thinking {animation:spectrumThink .8s linear infinite;}
+.orb-container.active .orb-ring {filter:drop-shadow(0 0 22px #00d9ff);}
+@keyframes spectrumRotate {to{transform:rotate(360deg);}}
+@keyframes spectrumFloat {50%{transform:scale(1.06);}}
+@keyframes spectrumListen {
+    50%{transform:scale(1.13);box-shadow:0 0 45px #00d9ff,0 0 90px #7657ff;}
+}
+@keyframes spectrumThink {to{transform:rotate(360deg) scale(1.08);}}
+
+
+/* NEXUS SPECTRUM - PURE LIQUID ORB */
+.orb-container {
+  width:300px;height:300px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  margin:35px auto;isolation:isolate;
+}
+.orb-ring,.orb-ring.second {
+  position:absolute;border-radius:50%;border:2px solid transparent;
+  background:linear-gradient(#101326,#101326) padding-box,
+  conic-gradient(#7657ff,#00d9ff,#ff65cf,#7657ff) border-box;
+  animation:nxsRotate 7s linear infinite;
+  filter:drop-shadow(0 0 15px #7657ff);
+}
+.orb-ring {width:260px;height:260px;}
+.orb-ring.second {width:220px;height:220px;animation-direction:reverse;opacity:.65;}
+.orb {
+  width:165px;height:165px;border-radius:50%;position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 30%,#b8f4ff,transparent 30%),
+    radial-gradient(ellipse at 70% 65%,#ff59d6,transparent 40%),
+    radial-gradient(ellipse at 35% 80%,#315cff,transparent 45%),
+    radial-gradient(circle,#542caa,#101326 75%);
+  box-shadow:0 0 35px #795cff,0 0 90px #354fff;
+  animation:nxsFloat 4s ease-in-out infinite;
+}
+.orb::before,.orb::after {
+  content:"";position:absolute;inset:-50%;
+  background:conic-gradient(transparent,#00d9ff,#9d55ff,#ff65cf,transparent 70%);
+  filter:blur(12px);opacity:.8;
+  animation:nxsRotate 5s linear infinite;
+}
+.orb::after {animation-duration:8s;opacity:.5;filter:blur(22px);}
+.orb.listening {animation:nxsListen 1.2s ease-in-out infinite;}
+.orb.thinking {animation:nxsThink 1s linear infinite;}
+.orb-container.active .orb-ring {filter:drop-shadow(0 0 25px #00d9ff);}
+@keyframes nxsRotate {to{transform:rotate(360deg);}}
+@keyframes nxsFloat {50%{transform:scale(1.07);}}
+@keyframes nxsListen {50%{transform:scale(1.16);filter:brightness(1.4);}}
+@keyframes nxsThink {to{transform:rotate(360deg) scale(1.08);}}
+
+
+/* ===== NEXUS LIQUID SPECTRUM ===== */
+.orb-container {
+    width: 100%;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 25px auto;
+    overflow: visible;
+}
+
+#orb.orb {
+    width: 230px;
+    height: 210px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 48% 52% 38% 62% / 52% 39% 61% 48%;
+    background:
+      radial-gradient(ellipse at 32% 30%, #b9f7ff 0%, transparent 34%),
+      radial-gradient(ellipse at 70% 35%, #a66bff 0%, transparent 43%),
+      radial-gradient(ellipse at 60% 75%, #ff65d4 0%, transparent 38%),
+      radial-gradient(ellipse at 25% 75%, #236dff 0%, transparent 48%),
+      #30216d;
+    filter: drop-shadow(0 0 22px #7657ff)
+            drop-shadow(0 0 48px #345bff);
+    animation: liquidMorph 8s ease-in-out infinite alternate,
+               liquidFloat 5s ease-in-out infinite;
+    transition: filter .4s ease;
+}
+
+#orb.orb::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    border-radius: 45%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      #00dcff,
+      #7657ff,
+      #ff5acb,
+      #8c72ff,
+      transparent
+    );
+    filter: blur(20px);
+    opacity: .9;
+    animation: liquidFlow 7s linear infinite;
+}
+
+#orb.orb::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border-radius: 42% 58% 65% 35% / 52% 35% 65% 48%;
+    background:
+      radial-gradient(ellipse at 30% 25%, #ffffffaa, transparent 35%),
+      radial-gradient(ellipse at 70% 70%, #ffb4f088, transparent 48%);
+    filter: blur(13px);
+    animation: liquidMorph 6s ease-in-out infinite alternate-reverse;
+}
+
+#orb.orb.listening {
+    filter: drop-shadow(0 0 30px #00dfff)
+            drop-shadow(0 0 70px #875cff);
+    animation: liquidMorph 3s ease-in-out infinite alternate,
+               liquidFloat 2s ease-in-out infinite;
+}
+
+#orb.orb.thinking {
+    animation: liquidMorph 2s ease-in-out infinite alternate,
+               liquidFlow 4s linear infinite;
+    filter: drop-shadow(0 0 35px #a66bff)
+            drop-shadow(0 0 70px #345bff);
+}
+
+@keyframes liquidMorph {
+    0% {
+      border-radius: 48% 52% 38% 62% / 52% 39% 61% 48%;
+      transform: rotate(-8deg) scale(.96);
+    }
+    50% {
+      border-radius: 63% 37% 56% 44% / 38% 61% 39% 62%;
+      transform: rotate(5deg) scale(1.06);
+    }
+    100% {
+      border-radius: 38% 62% 45% 55% / 62% 43% 57% 38%;
+      transform: rotate(10deg) scale(1);
+    }
+}
+
+@keyframes liquidFlow {
+    to { transform: rotate(360deg) scale(1.12); }
+}
+
+@keyframes liquidFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+
+/* NXS SETTINGS PANEL */
+.nxs-settings-trigger {
+  width:100%; padding:13px 16px; margin-top:14px;
+  border:1px solid #d8d0e8; border-radius:12px;
+  background:transparent; color:inherit; cursor:pointer;
+  text-align:left; font-size:14px;
+}
+.nxs-settings-trigger:hover { background:rgba(120,90,180,.12); }
+.nxs-settings-overlay {
+  position:fixed; inset:0; z-index:9999;
+  background:rgba(12,12,25,.55); backdrop-filter:blur(8px);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.nxs-settings-window {
+  width:min(760px,100%); height:min(570px,90vh);
+  background:#f9f7fc; color:#242033; border-radius:20px;
+  display:flex; overflow:hidden; box-shadow:0 25px 90px #0005;
+}
+.nxs-settings-nav {
+  width:220px; padding:25px 14px; background:#eee9f5;
+}
+.nxs-settings-nav h2 {font-size:19px;margin:0 10px 25px;}
+.nxs-settings-tab {
+  width:100%; padding:12px; border:0; border-radius:9px;
+  text-align:left; background:transparent; cursor:pointer;
+  color:#383247; margin-bottom:5px;
+}
+.nxs-settings-tab.active {background:#dcd1ef;color:#49347e;}
+.nxs-settings-content {flex:1;padding:28px;overflow:auto;position:relative;}
+.nxs-settings-close {
+  position:absolute;right:20px;top:18px;border:0;
+  background:#eee9f5;border-radius:9px;padding:8px 12px;cursor:pointer;
+}
+.nxs-settings-content h2 {margin:0 0 8px;font-size:23px;}
+.nxs-settings-content p {color:#777184;font-size:14px;line-height:1.6;}
+.nxs-settings-option {
+  padding:17px 0;border-bottom:1px solid #e7e2ed;
+}
+.nxs-settings-option strong {display:block;font-size:14px;}
+.nxs-settings-option span {font-size:13px;color:#777184;}
+@media(max-width:600px) {
+ .nxs-settings-window {height:90vh;}
+ .nxs-settings-nav {width:135px;padding:15px 8px;}
+ .nxs-settings-content {padding:22px 15px;}
+ .nxs-settings-tab {font-size:12px;padding:10px 7px;}
+}
+
+
+/* NXS DARK SCHEME */
+html.nxs-dark body { background:#171923 !important; color:#f1eff8 !important; }
+html.nxs-dark .sidebar { background:#202230 !important; color:#f1eff8 !important; }
+html.nxs-dark .chat-area, html.nxs-dark main { background:#171923 !important; }
+html.nxs-dark .chat-message .chat-bubble { background:#292b3a !important; color:#f5f3fa !important; }
+html.nxs-dark .nxs-settings-window { background:#222433 !important; color:#f1eff8 !important; }
+html.nxs-dark .nxs-settings-nav { background:#1b1e2b !important; }
+html.nxs-dark .nxs-settings-content p,
+html.nxs-dark .nxs-settings-option span { color:#b9b5c9 !important; }
+html.nxs-dark .nxs-settings-option { background:#2b2e40 !important; border-color:#41445a !important; }
+html.nxs-dark .nxs-settings-tab { color:#d8d3e6 !important; }
+html.nxs-dark .nxs-settings-tab.active { background:#4F3F8C !important; color:white !important; }
+html.nxs-dark input, html.nxs-dark textarea { background:#292b3a !important; color:white !important; border-color:#494b60 !important; }
+html.nxs-dark .chat-role { color:#d8d3e6 !important; }
+
 </style>
 </head>
 
@@ -1274,9 +1506,9 @@ body.voice-mode #chatArea {
         <div class="recent-chats" id="recentChats">No conversations yet</div>
     </div>
 
-    <button class="settings-btn" onclick="alert('Settings coming soon')">
-        ⚙ <span class="nav-text">Settings</span>
-    </button>
+    
+
+<button class="nxs-settings-trigger" id="nxsOpenSettings">⚙️ &nbsp; Settings</button>
 </aside>
 
 <div class="workspace">
@@ -1302,10 +1534,8 @@ body.voice-mode #chatArea {
             </div>
 
             <div class="orb-container" id="orbContainer">
-                <div class="orb-ring"></div>
-                <div class="orb-ring second"></div>
-                <div class="orb" id="orb"><span>N</span></div>
-            </div>
+    <div class="orb" id="orb"></div>
+</div>
 
             <div class="status" id="statusText">READY WHEN YOU ARE</div>
 
@@ -1918,6 +2148,103 @@ console.log("NXS Firebase connected");
   font-weight: bold;
 }
 </style>
+
+<div class="nxs-settings-overlay" id="nxsSettingsOverlay">
+ <div class="nxs-settings-window">
+  <nav class="nxs-settings-nav">
+   <h2>Settings</h2>
+   <button class="nxs-settings-tab active" data-page="general">General</button>
+   <button class="nxs-settings-tab" data-page="appearance">Appearance</button>
+   <button class="nxs-settings-tab" data-page="voice">Voice</button>
+   <button class="nxs-settings-tab" data-page="personalization">Personalization</button>
+   <button class="nxs-settings-tab" data-page="memory">Data & Memory</button>
+   <button class="nxs-settings-tab" data-page="privacy">Privacy & Security</button>
+   <button class="nxs-settings-tab" data-page="account">Account</button>
+  </nav>
+  <section class="nxs-settings-content">
+   <button class="nxs-settings-close" id="nxsCloseSettings">✕</button>
+   <div id="nxsSettingsPage">
+    <h2>General</h2><p>Welcome to NEXUS settings.</p>
+    <div class="nxs-settings-option"><strong>Version</strong><span>NEXUS Personal AI</span></div>
+    <div class="nxs-settings-option"><strong>Experience</strong><span>Manage your NEXUS workspace.</span></div>
+   </div>
+  </section>
+ </div>
+</div>
+
+
+<script>
+document.documentElement.classList.toggle("nxs-dark", localStorage.getItem("nxs-theme") === "dark");
+/* NXS SETTINGS PANEL */
+(() => {
+ const overlay=document.getElementById("nxsSettingsOverlay");
+ const page=document.getElementById("nxsSettingsPage");
+ const pages={
+ general:["General","Manage your NEXUS workspace.","NEXUS Personal AI"],
+ appearance:["Appearance","Your workspace appearance.","Theme preferences"],
+ voice:["Voice","Configure your voice experience.","NEXUS Spectrum voice interface"],
+ personalization:["Personalization","Shape how NEXUS responds.","Response preferences"],
+ memory:["Data & Memory","Manage your conversations and saved data.","Conversation history is stored in your account"],
+ privacy:["Privacy & Security","Your account security and privacy.","Your conversations are protected by your account access"],
+ account:["Account","Your NEXUS account.","Manage your sign-in and profile through your account controls"]
+ };
+ document.getElementById("nxsOpenSettings")?.addEventListener("click",()=>{
+  overlay.style.display="flex";
+ });
+ document.getElementById("nxsCloseSettings")?.addEventListener("click",()=>{
+  overlay.style.display="none";
+ });
+ overlay.addEventListener("click",e=>{
+  if(e.target===overlay) overlay.style.display="none";
+ });
+ document.querySelectorAll(".nxs-settings-tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+   document.querySelectorAll(".nxs-settings-tab").forEach(t=>t.classList.remove("active"));
+   tab.classList.add("active");
+   const [title,description,detail]=pages[tab.dataset.page];
+
+   if (tab.dataset.page === "appearance") {
+    page.innerHTML = `
+     <h2>Appearance</h2>
+     <p>Customize how your NEXUS workspace looks.</p>
+     <div class="nxs-settings-option">
+      <strong>Color scheme</strong>
+      <span>Choose between light and dark appearance.</span>
+      <div style="margin-top:18px;display:flex;align-items:center;gap:14px;">
+       <button id="nxsDarkToggle" style="padding:11px 20px;border:0;border-radius:9px;background:#4F3F8C;color:white;cursor:pointer;">
+        Enable dark mode
+       </button>
+       <span id="nxsThemeLabel"></span>
+      </div>
+     </div>`;
+
+    const toggle = document.getElementById("nxsDarkToggle");
+    const label = document.getElementById("nxsThemeLabel");
+
+    function applyTheme(dark) {
+     document.documentElement.classList.toggle("nxs-dark", dark);
+     localStorage.setItem("nxs-theme", dark ? "dark" : "light");
+     toggle.textContent = dark ? "Enable light mode" : "Enable dark mode";
+     label.textContent = dark ? "Dark mode active" : "Light mode active";
+    }
+
+    applyTheme(document.documentElement.classList.contains("nxs-dark"));
+    toggle.addEventListener("click", () => {
+     applyTheme(!document.documentElement.classList.contains("nxs-dark"));
+    });
+   } else {
+    page.innerHTML=`<h2>${title}</h2><p>${description}</p>
+     <div class="nxs-settings-option"><strong>${detail}</strong>
+     <span>More controls will be available here.</span></div>`;
+   }
+  });
+ });
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") overlay.style.display="none";
+ });
+})();
+</script>
+
 </body>
 </html>
 
