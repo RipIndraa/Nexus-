@@ -1,4 +1,3 @@
-
 import os
 import json
 import urllib.request
@@ -30,6 +29,20 @@ def chat():
         if not api_key:
             return jsonify({"reply": "Gemini API key is missing."}), 500
 
+        history = data.get("history", [])
+        contents = []
+
+        if isinstance(history, list):
+            for item in history[-20:]:
+                if not isinstance(item, dict):
+                    continue
+                role = "model" if item.get("role") == "assistant" else "user"
+                text = str(item.get("content", ""))[:2000]
+                if text:
+                    contents.append({"role": role, "parts": [{"text": text}]})
+
+        contents.append({"role": "user", "parts": [{"text": message}]})
+
         url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 
         payload = {
@@ -38,9 +51,7 @@ def chat():
                     "text": "You are Nexus, a friendly, intelligent personal AI assistant. Be helpful, clear, concise, and conversational."
                 }]
             },
-            "contents": [{
-                "parts": [{"text": message}]
-            }],
+            "contents": contents,
             "generationConfig": {
                 "maxOutputTokens": 300
             }
@@ -75,4 +86,3 @@ def chat():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
-

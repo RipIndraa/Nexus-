@@ -1,112 +1,190 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NXS — Personal Intelligence</title>
+<title>NEXUS — Personal Intelligence</title>
 
 <style>
 :root {
-    --cream: #FFF8E7;
-    --mint: #CFE1E6;
-    --purple: #4F3F8C;
-    --eggplant: #33082A;
-    --text: #29232B;
-    --muted: #817982;
-    --border: #E7DFD2;
+    --bg: #33082A;
+    --panel: #4F3F8C;
+    --panel2: #4F3F8C;
+    --accent: #4F3F8C;
+    --accent2: #CFE1E6;
+    --text: #FFF8E7;
+    --muted: #CFE1E6;
+    --border: rgba(207, 225, 230, 0.20);
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
+
+
+
 
 body {
     margin: 0;
-    min-height: 100vh;
-    background: var(--cream);
+    background: var(--bg);
     color: var(--text);
     font-family: Inter, -apple-system, BlinkMacSystemFont,
                  "Segoe UI", sans-serif;
 }
 
-button, input {
-    font: inherit;
-}
+button, input { font: inherit; }
 
 .app {
-    min-height: 100vh;
     display: flex;
-    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* HEADER */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: #33082A;
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    transition: width .25s;
+    overflow: hidden;
+}
 
-header {
-    height: 70px;
-    padding: 0 35px;
+.brand {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--border);
+    padding: 5px 10px 28px;
 }
 
-.logo {
-    color: var(--eggplant);
-    font-size: 23px;
-    font-weight: 750;
-    letter-spacing: 3px;
+.brand-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--accent2);
+}
+
+.collapse-btn, .mobile-menu {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.new-chat, .nav-item, .settings-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 13px;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.new-chat {
+    background: var(--panel2);
+    margin-bottom: 30px;
+}
+
+.nav-label {
+    padding: 0 12px 10px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-item { margin-bottom: 5px; }
+
+.nav-item:hover, .settings-btn:hover {
+    background: var(--panel2);
+}
+
+.nav-item.active {
+    background: #302b50;
+    border-color: #49416d;
+    color: var(--accent2);
+}
+
+.nav-section { margin-bottom: 28px; }
+
+.recent-chats {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.settings-btn { margin-top: auto; }
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 70px;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-title {
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 1px;
 }
 
 .status-dot {
-    height: 8px;
     width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #648E76;
+    background: #66c99a;
 }
 
-/* MAIN */
+.mobile-menu { display: none; }
 
 main {
     flex: 1;
     width: 100%;
-    max-width: 900px;
+    max-width: 950px;
     margin: auto;
-    padding: 45px 25px 25px;
+    padding: 55px 25px 30px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.intro {
-    text-align: center;
-    margin-top: 10px;
-}
+.intro { text-align: center; margin-bottom: 28px; }
 
 .intro h1 {
-    font-size: clamp(28px, 5vw, 42px);
+    font-size: clamp(27px, 4vw, 39px);
     font-weight: 600;
-    letter-spacing: -1.5px;
-    color: var(--eggplant);
+    letter-spacing: -1px;
     margin: 0 0 12px;
 }
 
-.intro p {
+.intro p, .voice-subtitle {
     color: var(--muted);
-    font-size: 15px;
-    margin: 0;
+    font-size: 14px;
 }
-
-/* ORB */
 
 .orb-container {
     width: 220px;
@@ -114,7 +192,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 40px auto 25px;
+    margin: 15px auto 20px;
     position: relative;
 }
 
@@ -122,323 +200,731 @@ main {
     position: absolute;
     width: 205px;
     height: 205px;
-    border: 1px solid rgba(79,63,140,.2);
+    border: 1px solid #8270d955;
     border-radius: 50%;
-    transition: transform .4s, border-color .4s;
 }
 
 .orb-ring.second {
     width: 170px;
     height: 170px;
-    border-color: rgba(51,8,42,.15);
+    border-color: #a99aff44;
 }
 
 .orb {
     width: 118px;
     height: 118px;
     border-radius: 50%;
-    background: var(--purple);
+    background: radial-gradient(circle at 35% 30%, #b6a8ff, #6652bd 65%, #30265e);
     display: flex;
-    justify-content: center;
     align-items: center;
-    color: var(--cream);
+    justify-content: center;
+    color: white;
     font-size: 36px;
-    font-weight: 300;
-    box-shadow: 0 10px 35px rgba(79,63,140,.15);
-    transition: transform .3s;
+    box-shadow: 0 0 55px #8270d955;
 }
 
-.orb span {
-    font-size: 35px;
-    letter-spacing: 2px;
-}
-
-.orb.listening {
-    animation: pulse 1.4s ease-in-out infinite;
-    background: var(--eggplant);
-}
-
-.orb.thinking {
-    animation: thinking 1.8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-
-@keyframes thinking {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.045); }
-}
+.orb.listening { animation: pulse 1.4s infinite; }
+.orb.thinking { animation: pulse 1.8s infinite; }
 
 .orb-container.active .orb-ring {
     animation: rotate 9s linear infinite;
-    border-color: rgba(79,63,140,.45);
+    border-color: #a99aff99;
 }
 
-@keyframes rotate {
-    to { transform: rotate(360deg); }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes pulse {
+    50% { transform: scale(1.09); }
 }
-
-/* STATUS */
 
 .status {
-    color: var(--purple);
-    font-size: 12px;
-    font-weight: 650;
+    color: var(--accent2);
+    font-size: 11px;
     letter-spacing: 2px;
     text-align: center;
     min-height: 20px;
 }
 
-/* RESPONSE */
-
 .response-area {
     width: 100%;
-    max-width: 650px;
+    max-width: 700px;
     min-height: 100px;
-    margin: 20px auto;
-    padding: 15px 20px;
-    text-align: center;
+    margin: 25px auto;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
 .response-label {
-    color: var(--muted);
-    font-size: 11px;
+    color: var(--accent2);
+    font-size: 10px;
     letter-spacing: 1.5px;
     margin-bottom: 12px;
 }
 
 .response {
-    color: var(--eggplant);
-    font-size: 16px;
-    line-height: 1.7;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
-
-/* CONTROLS */
-
-.controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin: 20px 0;
-}
-
-.control-button {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: transform .2s, opacity .2s;
-}
-
-.control-button:hover {
-    transform: translateY(-3px);
-}
-
-.mic-button {
-    background: var(--purple);
-    color: white;
-}
-
-.stop-button {
-    background: var(--mint);
-    color: var(--eggplant);
-}
-
-.control-button svg {
-    width: 23px;
-    height: 23px;
-}
-
-.control-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-}
-
-/* TEXT INPUT */
 
 .input-area {
     width: 100%;
-    max-width: 600px;
+    max-width: 700px;
     display: flex;
     align-items: center;
+    background: var(--panel);
     border: 1px solid var(--border);
-    background: #FFFCF5;
-    border-radius: 18px;
-    padding: 7px 8px 7px 18px;
-    margin: 20px 0;
+    border-radius: 16px;
+    padding: 8px 10px 8px 18px;
+    margin: 15px 0;
 }
 
 .input-area input {
     flex: 1;
     min-width: 0;
-    border: none;
-    outline: none;
+    border: 0;
+    outline: 0;
     background: transparent;
     color: var(--text);
-    font-size: 14px;
-    padding: 12px 0;
+    padding: 13px 0;
 }
 
-.input-area input::placeholder {
-    color: #A69DA3;
-}
+.input-area input::placeholder { color: var(--muted); }
 
 .send-button {
-    border: none;
-    background: var(--eggplant);
-    color: white;
-    width: 39px;
-    height: 39px;
+    width: 42px;
+    height: 42px;
+    border: 0;
     border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 21px;
     cursor: pointer;
-    font-size: 19px;
 }
 
-.send-button:hover {
-    opacity: .85;
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 15px 0;
 }
 
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 22px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 1px;
+.control-button {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
 }
 
-/* MOBILE */
+.mic-button { background: var(--accent); color: white; }
+.stop-button { background: var(--panel2); color: var(--text); }
 
-@media(max-width:600px) {
-    header {
-        padding: 0 20px;
-    }
+.voice-only { display: none; }
+body.voice-mode .voice-only { display: block; }
+body.voice-mode .text-only { display: none; }
 
-    main {
-        padding: 35px 18px 20px;
-    }
+body.voice-mode main { justify-content: center; }
 
-    .orb-container {
-        margin: 30px auto 20px;
-    }
+body.voice-mode .intro { display: none; }
 
-    .response-area {
-        padding: 10px;
-    }
+.sidebar.collapsed { width: 76px; }
+.sidebar.collapsed .nav-text,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .recent-section,
+.sidebar.collapsed .new-chat span:not(:first-child),
+.sidebar.collapsed .settings-btn span {
+    display: none;
 }
+
+.sidebar.collapsed .brand { justify-content: center; padding-inline: 0; }
+.sidebar.collapsed .brand-logo { display: none; }
+.sidebar.collapsed .new-chat,
+.sidebar.collapsed .nav-item,
+.sidebar.collapsed .settings-btn {
+    justify-content: center;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: fixed;
+        z-index: 5;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        width: 260px;
+    }
+    .sidebar.mobile-open { transform: translateX(0); }
+    .mobile-menu { display: block; }
+    .topbar { padding: 0 16px; }
+    main { padding: 40px 16px 25px; }
+}
+.hidden { display: none !important; }
+
+/* NEXUS COSMIC MINIMAL THEME */
+:root {
+    --bg: #FFF8E7;
+    --panel: #CFE1E6;
+    --panel2: #CFE1E6;
+    --accent: #4F3F8C;
+    --accent2: #33082A;
+    --text: #33082A;
+    --muted: #33082A;
+    --border: rgba(51, 8, 42, 0.16);
+}
+
+html, body, .app, .workspace, main {
+    background: #FFF8E7 !important;
+    color: #33082A !important;
+    background-image: none !important;
+}
+
+.sidebar {
+    background: #FFF8E7 !important;
+    border-right: 1px solid rgba(51, 8, 42, 0.16) !important;
+}
+
+.topbar {
+    background: #FFF8E7 !important;
+    color: #33082A !important;
+    border-bottom: 1px solid rgba(51, 8, 42, 0.16) !important;
+}
+
+h1, h2, h3, p, label, .brand-logo,
+.nav-label, .nav-text, .settings-btn,
+#modeTitle, #output, #statusText {
+    color: #33082A;
+}
+
+.new-chat, .nav-item.active, .nav-item.selected,
+.mode-button.active, button.primary {
+    background: #4F3F8C !important;
+    color: #FFF8E7 !important;
+    border-color: #4F3F8C !important;
+}
+
+button {
+    background-image: none !important;
+}
+
+.new-chat:hover, .nav-item:hover, .settings-btn:hover {
+    background: #CFE1E6 !important;
+    color: #33082A !important;
+}
+
+input, textarea {
+    background: #CFE1E6 !important;
+    color: #33082A !important;
+    border: 1px solid rgba(51, 8, 42, 0.18) !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(51, 8, 42, 0.65) !important;
+}
+
+.voice-only .orb {
+    background-image: none;
+}
+
+
+/* NEXUS COSMIC REFINEMENT V2 */
+
+/* Keep normal text neutral, headings eggplant */
+:root {
+    --text: #29242B;
+    --muted: #625B66;
+    --accent: #4F3F8C;
+    --accent2: #33082A;
+    --panel: #CFE1E6;
+    --panel2: #CFE1E6;
+}
+
+h1, h2, h3, .brand-logo, #modeTitle {
+    color: #33082A !important;
+}
+
+/* Sidebar: slate blue for new conversation and selection */
+.new-chat,
+.nav-item.active,
+.nav-item.selected,
+#textModeBtn.active,
+#voiceModeBtn.active {
+    background: #4F3F8C !important;
+    color: #FFF8E7 !important;
+    border-color: #4F3F8C !important;
+}
+
+.new-chat *,
+.nav-item.active *,
+.nav-item.selected *,
+#textModeBtn.active *,
+#voiceModeBtn.active * {
+    color: #FFF8E7 !important;
+}
+
+/* Keep unselected sidebar items subtle */
+.nav-item:not(.active):not(.selected),
+.settings-btn {
+    color: #29242B !important;
+}
+
+/* Voice orb: the one place where purple can stand out */
+.orb, #orb {
+    background: #4F3F8C !important;
+    border: 2px solid #33082A !important;
+    box-shadow: 0 0 28px rgba(79, 63, 140, 0.45) !important;
+}
+
+/* No purple blocks outside the orb and selected controls */
+
 </style>
 </head>
 
 <body>
+<button id="nxsAccountBtn">Account / Sign in</button>
+
+<div id="nxsAuthOverlay">
+  <div id="nxsAuthCard">
+    <button id="nxsAuthClose">×</button>
+    <h2>NEXUS ACCOUNT</h2>
+    <p id="nxsAuthSubtitle">Sign in to your NEXUS account.</p>
+
+    <div id="nxsProfileFields" style="display:none">
+      <input id="nxsDisplayName" type="text"
+             placeholder="What should NEXUS call you?"
+             autocomplete="given-name">
+
+      <div style="display:flex;gap:8px">
+        <input id="nxsBirthDay" type="number"
+               placeholder="Day" min="1" max="31">
+        <input id="nxsBirthMonth" type="number"
+               placeholder="Month" min="1" max="12">
+        <input id="nxsBirthYear" type="number"
+               placeholder="Year" min="1900" max="2026">
+      </div>
+    </div>
+
+    <input id="nxsEmail" type="email"
+           placeholder="Email address" autocomplete="email">
+
+    <input id="nxsPassword" type="password"
+           placeholder="Password" autocomplete="current-password">
+
+    <button class="nxsAuthAction" id="nxsEmailAction">
+      Sign In
+    </button>
+
+    <button class="nxsAuthAction nxsGoogle" id="nxsGoogleAction">
+      Continue with Google
+    </button>
+
+    <p style="text-align:center;font-size:13px">
+      <span id="nxsSwitchText">New to NEXUS?</span>
+      <span id="nxsAuthSwitch">Create account</span>
+    </p>
+
+    <p id="nxsAuthMessage"></p>
+    <p id="nxsSignedIn" style="font-size:13px"></p>
+    <button id="nxsLogout" class="nxsAuthAction"
+            style="display:none;background:#777">
+      Sign Out
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const overlay = document.getElementById("nxsAuthOverlay");
+  const message = document.getElementById("nxsAuthMessage");
+  const action = document.getElementById("nxsEmailAction");
+  const switchBtn = document.getElementById("nxsAuthSwitch");
+  const subtitle = document.getElementById("nxsAuthSubtitle");
+  const email = document.getElementById("nxsEmail");
+  const password = document.getElementById("nxsPassword");
+
+  let mode = "login";
+  let authAPI = null;
+
+  document.getElementById("nxsAccountBtn").onclick =
+    () => overlay.style.display = "flex";
+
+  document.getElementById("nxsAuthClose").onclick =
+    () => overlay.style.display = "none";
+
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) overlay.style.display = "none";
+  });
+
+  switchBtn.onclick = () => {
+    mode = mode === "login" ? "signup" : "login";
+
+    action.textContent = mode === "login" ? "Sign In" : "Create Account";
+    switchBtn.textContent = mode === "login" ? "Create account" : "Sign in";
+    subtitle.textContent = mode === "login"
+      ? "Sign in to your NEXUS account."
+      : "Create your personal NEXUS account.";
+
+    document.getElementById("nxsProfileFields").style.display =
+      mode === "signup" ? "block" : "none";
+
+    password.autocomplete =
+      mode === "login" ? "current-password" : "new-password";
+
+    message.textContent = "";
+  };
+
+  function showError(error) {
+    const errors = {
+      "auth/email-already-in-use": "This email already has an account.",
+      "auth/invalid-email": "Please enter a valid email.",
+      "auth/weak-password": "Choose a stronger password.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/popup-closed-by-user": "Google sign-in was cancelled.",
+      "auth/popup-blocked": "Allow pop-ups and try again."
+    };
+
+    message.textContent =
+      errors[error.code] || error.message || "Something went wrong.";
+  }
+
+  action.onclick = async () => {
+    if (!authAPI) {
+      message.textContent = "Connecting to Firebase...";
+      return;
+    }
+
+    const e = email.value.trim();
+    const p = password.value;
+
+    if (!e || !p) {
+      message.textContent = "Enter your email and password.";
+      return;
+    }
+
+    let profile = null;
+
+    if (mode === "signup") {
+      const name = document.getElementById("nxsDisplayName").value.trim();
+      const day = Number(document.getElementById("nxsBirthDay").value);
+      const month = Number(document.getElementById("nxsBirthMonth").value);
+      const year = Number(document.getElementById("nxsBirthYear").value);
+
+      const birthday = new Date(year, month - 1, day);
+
+      if (!name || !day || !month || !year) {
+        message.textContent = "Complete your name and birthday.";
+        return;
+      }
+
+      if (
+        birthday.getFullYear() !== year ||
+        birthday.getMonth() !== month - 1 ||
+        birthday.getDate() !== day ||
+        year < 1900 ||
+        year > new Date().getFullYear()
+      ) {
+        message.textContent = "Please enter a valid birthday.";
+        return;
+      }
+
+      profile = {
+        displayName: name,
+        birthDay: day,
+        birthMonth: month,
+        birthYear: year
+      };
+    }
+
+    action.disabled = true;
+    message.textContent = "Please wait...";
+
+    try {
+      if (mode === "signup") {
+        const credential =
+          await authAPI.createUserWithEmailAndPassword(
+            authAPI.auth, e, p
+          );
+
+        await authAPI.setDoc(
+          authAPI.doc(authAPI.db, "users", credential.user.uid),
+          {
+            ...profile,
+            email: e,
+            createdAt: new Date().toISOString()
+          }
+        );
+      } else {
+        await authAPI.signInWithEmailAndPassword(
+          authAPI.auth, e, p
+        );
+      }
+
+      message.textContent = "Authentication successful!";
+    } catch (error) {
+      showError(error);
+    } finally {
+      action.disabled = false;
+    }
+  };
+
+  document.getElementById("nxsGoogleAction").onclick = async () => {
+    if (!authAPI) {
+      message.textContent = "Connecting to Firebase...";
+      return;
+    }
+
+    try {
+      message.textContent = "Opening Google sign-in...";
+
+      const result = await authAPI.signInWithPopup(
+        authAPI.auth, authAPI.googleProvider
+      );
+
+      const user = result.user;
+      const profileRef = authAPI.doc(
+        authAPI.db, "users", user.uid
+      );
+
+      const existing = await authAPI.getDoc(profileRef);
+
+      if (!existing.exists()) {
+        message.textContent =
+          "Google connected! Please create your NEXUS profile.";
+
+        mode = "signup";
+        document.getElementById("nxsProfileFields").style.display = "block";
+        document.getElementById("nxsDisplayName").value =
+          user.displayName || "";
+
+        subtitle.textContent = "Complete your NEXUS profile.";
+        email.value = user.email || "";
+        password.style.display = "none";
+        action.textContent = "Save Profile";
+        overlay.style.display = "flex";
+
+        action.onclick = async () => {
+          const name = document.getElementById("nxsDisplayName").value.trim();
+          const day = Number(document.getElementById("nxsBirthDay").value);
+          const month = Number(document.getElementById("nxsBirthMonth").value);
+          const year = Number(document.getElementById("nxsBirthYear").value);
+          const date = new Date(year, month - 1, day);
+
+          if (!name || !day || !month || !year ||
+              date.getFullYear() !== year ||
+              date.getMonth() !== month - 1 ||
+              date.getDate() !== day ||
+              year < 1900 || year > new Date().getFullYear()) {
+            message.textContent = "Enter a valid name and birthday.";
+            return;
+          }
+
+          action.disabled = true;
+          try {
+            await authAPI.setDoc(profileRef, {
+              displayName: name,
+              birthDay: day,
+              birthMonth: month,
+              birthYear: year,
+              email: user.email || "",
+              createdAt: new Date().toISOString()
+            });
+            message.textContent = "NEXUS profile saved!";
+            overlay.style.display = "none";
+            window.location.reload();
+          } catch (error) {
+            showError(error);
+          } finally {
+            action.disabled = false;
+          }
+        };
+      } else {
+        message.textContent = "Google sign-in successful!";
+      }
+    } catch (error) {
+      showError(error);
+    }
+  };
+
+  document.getElementById("nxsLogout").onclick = async () => {
+    if (authAPI) {
+      try {
+        await authAPI.signOut(authAPI.auth);
+        message.textContent = "Signed out successfully.";
+      } catch (error) {
+        showError(error);
+      }
+    }
+  };
+
+  function connectFirebase() {
+    if (!window.NXSAuth) return false;
+
+    authAPI = window.NXSAuth;
+
+    authAPI.onAuthStateChanged(authAPI.auth, user => {
+      const signedIn = !!user;
+
+      document.getElementById("nxsSignedIn").textContent =
+        signedIn ? "Signed in as: " + user.email : "Not signed in.";
+
+      document.getElementById("nxsLogout").style.display =
+        signedIn ? "block" : "none";
+
+      document.getElementById("nxsAccountBtn").textContent =
+        signedIn ? "My Account" : "Account / Sign in";
+    });
+
+    return true;
+  }
+
+  let attempts = 0;
+  const timer = setInterval(() => {
+    attempts++;
+
+    if (connectFirebase() || attempts >= 100) {
+      clearInterval(timer);
+      if (!authAPI) {
+        message.textContent = "Firebase connection unavailable. Refresh the page.";
+      }
+    }
+  }, 200);
+})();
+</script>
 
 <div class="app">
 
-<header>
-    <div class="logo">NXS</div>
-
-    <div class="header-right">
-        <span class="status-dot"></span>
-        <span id="systemStatus">SYSTEM ONLINE</span>
-    </div>
-</header>
-
-<main>
-
-    <div class="intro">
-        <h1>Hello, I'm NXS.</h1>
-        <p>Your personal AI system. What would you like to do?</p>
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <span class="brand-logo">NXS</span>
+        <button class="collapse-btn" onclick="toggleSidebar()">☰</button>
     </div>
 
-    <div class="orb-container" id="orbContainer">
-        <div class="orb-ring"></div>
-        <div class="orb-ring second"></div>
+    <button class="new-chat" onclick="newConversation()">
+        <span>＋</span><span class="nav-text">New conversation</span>
+    </button>
 
-        <div class="orb" id="orb">
-            <span>N</span>
-        </div>
-    </div>
-
-    <div class="status" id="statusText">
-        READY WHEN YOU ARE
-    </div>
-
-    <div class="response-area">
-        <div class="response-label" id="responseLabel">
-            NXS RESPONSE
-        </div>
-
-        <div class="response" id="output">
-            Start a voice conversation or type a message below.
-        </div>
-    </div>
-
-    <div class="controls">
-
-        <button class="control-button mic-button"
-                id="micButton"
-                onclick="listen()"
-                title="Start listening"
-                aria-label="Start listening">
-
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round">
-                <rect x="9" y="2" width="6" height="13" rx="3"/>
-                <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
-                <path d="M12 19v3"/>
-            </svg>
-
+    <div class="nav-section">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" id="textModeBtn" onclick="switchMode('text')">
+            <span>▤</span><span class="nav-text">NEXUS TEXT</span>
         </button>
-
-        <button class="control-button stop-button"
-                onclick="stopVoice()"
-                title="Stop voice"
-                aria-label="Stop voice">
-
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="6" width="12" height="12" rx="2"/>
-            </svg>
-
+        <button class="nav-item" id="voiceModeBtn" onclick="switchMode('voice')">
+            <span>◉</span><span class="nav-text">NEXUS VOICE</span>
         </button>
-
     </div>
 
-    <div class="input-area">
-
-        <input id="message"
-               type="text"
-               placeholder="Message NXS..."
-               autocomplete="off"
-               onkeydown="if(event.key === 'Enter') sendCommand()">
-
-        <button class="send-button"
-                onclick="sendCommand()"
-                aria-label="Send message">
-            ↑
-        </button>
-
+    <div class="nav-section recent-section">
+        <div class="nav-label">RECENT CONVERSATIONS</div>
+        <div class="recent-chats" id="recentChats">No conversations yet</div>
     </div>
 
-</main>
+    <button class="settings-btn" onclick="alert('Settings coming soon')">
+        ⚙ <span class="nav-text">Settings</span>
+    </button>
+</aside>
 
-<footer>
-    NXS PERSONAL INTELLIGENCE SYSTEM
-</footer>
+<div class="workspace">
+    <header class="topbar">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="modeTitle">NEXUS TEXT</div>
+        <div class="header-right">
+            <span class="status-dot"></span>
+            <span id="systemStatus">SYSTEM ONLINE</span>
+        </div>
+    </header>
 
+    <main>
+        <div class="intro text-only">
+            <h1>What can I help with?</h1>
+            <p>Your intelligence. One conversation away.</p>
+        </div>
+
+        <div class="voice-only">
+            <div class="intro">
+                <h1>NEXUS VOICE</h1>
+                <p class="voice-subtitle">Speak naturally. I'm listening.</p>
+            </div>
+
+            <div class="orb-container" id="orbContainer">
+                <div class="orb-ring"></div>
+                <div class="orb-ring second"></div>
+                <div class="orb" id="orb"><span>N</span></div>
+            </div>
+
+            <div class="status" id="statusText">READY WHEN YOU ARE</div>
+
+            <div class="controls">
+                <button class="control-button mic-button" id="micButton"
+                        onclick="listen()" title="Start listening"
+                        aria-label="Start listening">🎙</button>
+                <button class="control-button stop-button"
+                        onclick="stopVoice()" title="Stop voice"
+                        aria-label="Stop voice">■</button>
+            </div>
+        </div>
+
+        <div class="response-area">
+            <div class="response-label" id="responseLabel">NEXUS RESPONSE</div>
+            <div class="response" id="output">
+                Hello. I'm NEXUS. What would you like to explore?
+            </div>
+        </div>
+
+        <div class="input-area text-only">
+            <input id="message" type="text" placeholder="Message NEXUS..."
+                   autocomplete="off"
+                   onkeydown="if(event.key === 'Enter') sendCommand()">
+            <button class="send-button" onclick="sendCommand()"
+                    aria-label="Send message">↑</button>
+        </div>
+    </main>
+</div>
 </div>
 
 <script>
 "use strict";
+
+function switchMode(mode) {
+    document.body.classList.toggle("voice-mode", mode === "voice");
+    document.getElementById("modeTitle").innerText =
+        mode === "voice" ? "NEXUS VOICE" : "NEXUS TEXT";
+    document.getElementById("textModeBtn").classList.toggle("active", mode === "text");
+    document.getElementById("voiceModeBtn").classList.toggle("active", mode === "voice");
+    if (mode !== "voice" && typeof stopRecognitionOnly === "function") {
+        stopRecognitionOnly();
+    }
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    if (window.innerWidth <= 700) {
+        sidebar.classList.toggle("mobile-open");
+    } else {
+        sidebar.classList.toggle("collapsed");
+    }
+}
+
+function newConversation() {
+    if (typeof stopVoice === "function") stopVoice();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (typeof history !== "undefined") history = [];
+    document.getElementById("output").innerText =
+        "Hello. I'm NEXUS. What would you like to explore?";
+    document.getElementById("responseLabel").innerText = "NEXUS RESPONSE";
+    document.getElementById("message").value = "";
+    document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
+    if (typeof setStatus === "function") setStatus("READY WHEN YOU ARE");
+    if (window.innerWidth <= 700) {
+        document.getElementById("sidebar").classList.remove("mobile-open");
+    }
+}
+
+
 
 let recognition = null;
 let isListening = false;
@@ -456,6 +942,8 @@ function setStatus(text, state = "") {
         orb.classList.add(state);
     }
 }
+
+let history = [];
 
 async function sendCommand(text) {
 
@@ -487,8 +975,7 @@ async function sendCommand(text) {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                message: message
-            })
+                message: message, history: history })
         });
 
         const data = await response.json();
@@ -499,6 +986,9 @@ async function sendCommand(text) {
 
         const reply = data.reply ||
             "I received an empty response.";
+        history.push({ role: "user", content: message });
+        history.push({ role: "assistant", content: reply });
+        history = history.slice(-20);
 
         document.getElementById("output").innerText =
             reply;
@@ -690,47 +1180,132 @@ function stopVoice() {
 
 </script>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import {
-    getAuth,
-    GoogleAuthProvider,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signInWithPopup,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
-  import {
-    getFirestore
-  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyC2tagPCY0wc_2JuG7xU4gI3bBGZr7KtDs",
-    authDomain: "gen-lang-client-0133111891.firebaseapp.com",
-    projectId: "gen-lang-client-0133111891",
-    storageBucket: "gen-lang-client-0133111891.firebasestorage.app",
-    messagingSenderId: "573201742389",
-    appId: "1:573201742389:web:7755e302d30c15c488cf7c"
-  };
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-  const firebaseApp = initializeApp(firebaseConfig);
-  const auth = getAuth(firebaseApp);
-  const db = getFirestore(firebaseApp);
-  const googleProvider = new GoogleAuthProvider();
+const firebaseConfig = {
+  apiKey: "AIzaSyC2tagPCY0wc_2JuG7xU4gI3bBGZr7KtDs",
+  authDomain: "gen-lang-client-0133111891.firebaseapp.com",
+  projectId: "gen-lang-client-0133111891",
+  storageBucket: "gen-lang-client-0133111891.firebasestorage.app",
+  messagingSenderId: "573201742389",
+  appId: "1:573201742389:web:7755e302d30c15c488cf7c"
+};
 
-  window.NXSAuth = {
-    auth,
-    db,
-    googleProvider,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signInWithPopup,
-    signOut,
-    onAuthStateChanged
-  };
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
 
-  console.log("NXS Firebase connected");
+window.NXSAuth = {
+  auth,
+  db,
+  googleProvider,
+  doc,
+  setDoc,
+  getDoc,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+};
+
+console.log("NXS Firebase connected");
 </script>
+<style>
+#nxsAccountBtn {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 9000;
+  padding: 11px 18px;
+  border: 1px solid #CFE1E6;
+  border-radius: 12px;
+  background: #4F3F8C;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+#nxsAuthOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(15,18,35,.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#nxsAuthCard {
+  width: min(400px, 100%);
+  background: #FFF8E7;
+  color: #252238;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 70px #0004;
+  font-family: Arial, sans-serif;
+}
+#nxsAuthCard h2 { margin-top: 0; color: #33082A; }
+#nxsAuthCard input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #CFE1E6;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+}
+.nxsAuthAction {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #4F3F8C;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.nxsGoogle {
+  background: #33082A;
+}
+#nxsAuthMessage {
+  font-size: 13px;
+  min-height: 20px;
+  overflow-wrap: anywhere;
+}
+#nxsAuthClose {
+  float: right;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+#nxsAuthSwitch {
+  color: #4F3F8C;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
 </body>
 </html>
+
+<!-- WRITE TEST -->
