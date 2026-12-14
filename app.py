@@ -10,6 +10,11 @@ from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
+@app.route("/sitemap.xml")
+def sitemap():
+    return app.send_static_file("sitemap.xml")
+
+
 @app.route("/")
 def home():
     return render_template("index.html")
