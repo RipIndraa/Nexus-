@@ -1,5 +1,4 @@
 import os
-os.environ["SSL_CERT_FILE"] = "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/certifi/cacert.pem"
 from dotenv import load_dotenv
 load_dotenv(override=True)
 import os
