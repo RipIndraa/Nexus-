@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Personal Intelligence</title>
+
+<style>
+:root {
+    --bg: #33082A;
+    --panel: #4F3F8C;
+    --panel2: #4F3F8C;
+    --accent: #4F3F8C;
+    --accent2: #CFE1E6;
+    --text: #FFF8E7;
+    --muted: #CFE1E6;
+    --border: rgba(207, 225, 230, 0.20);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+button, input { font: inherit; }
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: #33082A;
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    transition: width .25s;
+    overflow: hidden;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px 28px;
+}
+
+.brand-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--accent2);
+}
+
+.collapse-btn, .mobile-menu {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.new-chat, .nav-item, .settings-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 13px;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.new-chat {
+    background: var(--panel2);
+    margin-bottom: 30px;
+}
+
+.nav-label {
+    padding: 0 12px 10px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-item { margin-bottom: 5px; }
+
+.nav-item:hover, .settings-btn:hover {
+    background: var(--panel2);
+}
+
+.nav-item.active {
+    background: #302b50;
+    border-color: #49416d;
+    color: var(--accent2);
+}
+
+.nav-section { margin-bottom: 28px; }
+
+.recent-chats {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.settings-btn { margin-top: auto; }
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 70px;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-title {
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #66c99a;
+}
+
+.mobile-menu { display: none; }
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 55px 25px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro { text-align: center; margin-bottom: 28px; }
+
+.intro h1 {
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+.intro p, .voice-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.orb-container {
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto 20px;
+    position: relative;
+}
+
+.orb-ring {
+    position: absolute;
+    width: 205px;
+    height: 205px;
+    border: 1px solid #8270d955;
+    border-radius: 50%;
+}
+
+.orb-ring.second {
+    width: 170px;
+    height: 170px;
+    border-color: #a99aff44;
+}
+
+.orb {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #b6a8ff, #6652bd 65%, #30265e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 36px;
+    box-shadow: 0 0 55px #8270d955;
+}
+
+.orb.listening { animation: pulse 1.4s infinite; }
+.orb.thinking { animation: pulse 1.8s infinite; }
+
+.orb-container.active .orb-ring {
+    animation: rotate 9s linear infinite;
+    border-color: #a99aff99;
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes pulse {
+    50% { transform: scale(1.09); }
+}
+
+.status {
+    color: var(--accent2);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    min-height: 20px;
+}
+
+.response-area {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100px;
+    margin: 25px auto;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.response-label {
+    color: var(--accent2);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.response {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.input-area {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 10px 8px 18px;
+    margin: 15px 0;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 13px 0;
+}
+
+.input-area input::placeholder { color: var(--muted); }
+
+.send-button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 15px 0;
+}
+
+.control-button {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.mic-button { background: var(--accent); color: white; }
+.stop-button { background: var(--panel2); color: var(--text); }
+
+.voice-only { display: none; }
+body.voice-mode .voice-only { display: block; }
+body.voice-mode .text-only { display: none; }
+
+body.voice-mode main { justify-content: center; }
+
+body.voice-mode .intro { display: none; }
+
+.sidebar.collapsed { width: 76px; }
+.sidebar.collapsed .nav-text,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .recent-section,
+.sidebar.collapsed .new-chat span:not(:first-child),
+.sidebar.collapsed .settings-btn span {
+    display: none;
+}
+
+.sidebar.collapsed .brand { justify-content: center; padding-inline: 0; }
+.sidebar.collapsed .brand-logo { display: none; }
+.sidebar.collapsed .new-chat,
+.sidebar.collapsed .nav-item,
+.sidebar.collapsed .settings-btn {
+    justify-content: center;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: fixed;
+        z-index: 5;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        width: 260px;
+    }
+    .sidebar.mobile-open { transform: translateX(0); }
+    .mobile-menu { display: block; }
+    .topbar { padding: 0 16px; }
+    main { padding: 40px 16px 25px; }
+}
+.hidden { display: none !important; }
+
+/* NEXUS COSMIC MINIMAL THEME */
+:root {
+    --bg: #FFF8E7;
+    --panel: #CFE1E6;
+    --panel2: #CFE1E6;
+    --accent: #4F3F8C;
+    --accent2: #33082A;
+    --text: #33082A;
+    --muted: #33082A;
+    --border: rgba(51, 8, 42, 0.16);
+}
+
+html, body, .app, .workspace, main {
+    background: #FFF8E7 !important;
+    color: #33082A !important;
+    background-image: none !important;
+}
+
+.sidebar {
+    background: #FFF8E7 !important;
+    border-right: 1px solid rgba(51, 8, 42, 0.16) !important;
+}
+
+.topbar {
+    background: #FFF8E7 !important;
+    color: #33082A !important;
+    border-bottom: 1px solid rgba(51, 8, 42, 0.16) !important;
+}
+
+h1, h2, h3, p, label, .brand-logo,
+.nav-label, .nav-text, .settings-btn,
+#modeTitle, #output, #statusText {
+    color: #33082A;
+}
+
+.new-chat, .nav-item.active, .nav-item.selected,
+.mode-button.active, button.primary {
+    background: #4F3F8C !important;
+    color: #FFF8E7 !important;
+    border-color: #4F3F8C !important;
+}
+
+button {
+    background-image: none !important;
+}
+
+.new-chat:hover, .nav-item:hover, .settings-btn:hover {
+    background: #CFE1E6 !important;
+    color: #33082A !important;
+}
+
+input, textarea {
+    background: #CFE1E6 !important;
+    color: #33082A !important;
+    border: 1px solid rgba(51, 8, 42, 0.18) !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(51, 8, 42, 0.65) !important;
+}
+
+.voice-only .orb {
+    background-image: none;
+}
+
+
+/* NEXUS COSMIC REFINEMENT V2 */
+
+/* Keep normal text neutral, headings eggplant */
+:root {
+    --text: #29242B;
+    --muted: #625B66;
+    --accent: #4F3F8C;
+    --accent2: #33082A;
+    --panel: #CFE1E6;
+    --panel2: #CFE1E6;
+}
+
+h1, h2, h3, .brand-logo, #modeTitle {
+    color: #33082A !important;
+}
+
+/* Sidebar: slate blue for new conversation and selection */
+.new-chat,
+.nav-item.active,
+.nav-item.selected,
+#textModeBtn.active,
+#voiceModeBtn.active {
+    background: #4F3F8C !important;
+    color: #FFF8E7 !important;
+    border-color: #4F3F8C !important;
+}
+
+.new-chat *,
+.nav-item.active *,
+.nav-item.selected *,
+#textModeBtn.active *,
+#voiceModeBtn.active * {
+    color: #FFF8E7 !important;
+}
+
+/* Keep unselected sidebar items subtle */
+.nav-item:not(.active):not(.selected),
+.settings-btn {
+    color: #29242B !important;
+}
+
+/* Voice orb: the one place where purple can stand out */
+.orb, #orb {
+    background: #4F3F8C !important;
+    border: 2px solid #33082A !important;
+    box-shadow: 0 0 28px rgba(79, 63, 140, 0.45) !important;
+}
+
+/* No purple blocks outside the orb and selected controls */
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <span class="brand-logo">NXS</span>
+        <button class="collapse-btn" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <button class="new-chat" onclick="newConversation()">
+        <span>＋</span><span class="nav-text">New conversation</span>
+    </button>
+
+    <div class="nav-section">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" id="textModeBtn" onclick="switchMode('text')">
+            <span>▤</span><span class="nav-text">NEXUS TEXT</span>
+        </button>
+        <button class="nav-item" id="voiceModeBtn" onclick="switchMode('voice')">
+            <span>◉</span><span class="nav-text">NEXUS VOICE</span>
+        </button>
+    </div>
+
+    <div class="nav-section recent-section">
+        <div class="nav-label">RECENT CONVERSATIONS</div>
+        <div class="recent-chats" id="recentChats">No conversations yet</div>
+    </div>
+
+    <button class="settings-btn" onclick="alert('Settings coming soon')">
+        ⚙ <span class="nav-text">Settings</span>
+    </button>
+</aside>
+
+<div class="workspace">
+    <header class="topbar">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="modeTitle">NEXUS TEXT</div>
+        <div class="header-right">
+            <span class="status-dot"></span>
+            <span id="systemStatus">SYSTEM ONLINE</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="intro text-only">
+            <h1>What can I help with?</h1>
+            <p>Your intelligence. One conversation away.</p>
+        </div>
+
+        <div class="voice-only">
+            <div class="intro">
+                <h1>NEXUS VOICE</h1>
+                <p class="voice-subtitle">Speak naturally. I'm listening.</p>
+            </div>
+
+            <div class="orb-container" id="orbContainer">
+                <div class="orb-ring"></div>
+                <div class="orb-ring second"></div>
+                <div class="orb" id="orb"><span>N</span></div>
+            </div>
+
+            <div class="status" id="statusText">READY WHEN YOU ARE</div>
+
+            <div class="controls">
+                <button class="control-button mic-button" id="micButton"
+                        onclick="listen()" title="Start listening"
+                        aria-label="Start listening">🎙</button>
+                <button class="control-button stop-button"
+                        onclick="stopVoice()" title="Stop voice"
+                        aria-label="Stop voice">■</button>
+            </div>
+        </div>
+
+        <div class="response-area">
+            <div class="response-label" id="responseLabel">NEXUS RESPONSE</div>
+            <div class="response" id="output">
+                Hello. I'm NEXUS. What would you like to explore?
+            </div>
+        </div>
+
+        <div class="input-area text-only">
+            <input id="message" type="text" placeholder="Message NEXUS..."
+                   autocomplete="off"
+                   onkeydown="if(event.key === 'Enter') sendCommand()">
+            <button class="send-button" onclick="sendCommand()"
+                    aria-label="Send message">↑</button>
+        </div>
+    </main>
+</div>
+</div>
+
+<script>
+"use strict";
+
+function switchMode(mode) {
+    document.body.classList.toggle("voice-mode", mode === "voice");
+    document.getElementById("modeTitle").innerText =
+        mode === "voice" ? "NEXUS VOICE" : "NEXUS TEXT";
+    document.getElementById("textModeBtn").classList.toggle("active", mode === "text");
+    document.getElementById("voiceModeBtn").classList.toggle("active", mode === "voice");
+    if (mode !== "voice" && typeof stopRecognitionOnly === "function") {
+        stopRecognitionOnly();
+    }
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    if (window.innerWidth <= 700) {
+        sidebar.classList.toggle("mobile-open");
+    } else {
+        sidebar.classList.toggle("collapsed");
+    }
+}
+
+function newConversation() {
+    if (typeof stopVoice === "function") stopVoice();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (typeof history !== "undefined") history = [];
+    document.getElementById("output").innerText =
+        "Hello. I'm NEXUS. What would you like to explore?";
+    document.getElementById("responseLabel").innerText = "NEXUS RESPONSE";
+    document.getElementById("message").value = "";
+    document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
+    if (typeof setStatus === "function") setStatus("READY WHEN YOU ARE");
+    if (window.innerWidth <= 700) {
+        document.getElementById("sidebar").classList.remove("mobile-open");
+    }
+}
+
+
+
+let recognition = null;
+let isListening = false;
+
+function setStatus(text, state = "") {
+    document.getElementById("statusText").innerText = text;
+
+    const orb = document.getElementById("orb");
+    const container = document.getElementById("orbContainer");
+
+    orb.classList.remove("listening", "thinking");
+    container.classList.toggle("active", !!state);
+
+    if (state) {
+        orb.classList.add(state);
+    }
+}
+
+let history = [];
+
+async function sendCommand(text) {
+
+    const box = document.getElementById("message");
+    const message = (text || box.value).trim();
+
+    if (!message) return;
+
+    box.value = "";
+
+    stopRecognitionOnly();
+
+    document.getElementById("output").innerText =
+        "You: " + message;
+
+    document.getElementById("responseLabel").innerText =
+        "PROCESSING YOUR REQUEST";
+
+    document.getElementById("systemStatus").innerText =
+        "PROCESSING";
+
+    setStatus("THINKING", "thinking");
+
+    try {
+
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message, history: history })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.reply || "Server error.");
+        }
+
+        const reply = data.reply ||
+            "I received an empty response.";
+        history.push({ role: "user", content: message });
+        history.push({ role: "assistant", content: reply });
+        history = history.slice(-20);
+
+        document.getElementById("output").innerText =
+            reply;
+
+        document.getElementById("responseLabel").innerText =
+            "NXS RESPONSE";
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ONLINE";
+
+        setStatus("RESPONSE READY");
+
+        speakInChunks(reply);
+
+    } catch (error) {
+
+        console.error("NXS ERROR:", error);
+
+        document.getElementById("output").innerText =
+            error.message || "Unable to connect to NXS.";
+
+        document.getElementById("responseLabel").innerText =
+            "CONNECTION ERROR";
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ERROR";
+
+        setStatus("CONNECTION FAILED");
+    }
+}
+
+/* VOICE OUTPUT */
+
+function speakInChunks(text) {
+
+    if (!("speechSynthesis" in window)) return;
+
+    speechSynthesis.cancel();
+
+    const chunks =
+        text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+
+    let index = 0;
+
+    function speakNext() {
+
+        if (index >= chunks.length) {
+            setStatus("READY WHEN YOU ARE");
+            return;
+        }
+
+        const part = chunks[index].trim();
+
+        if (!part) {
+            index++;
+            speakNext();
+            return;
+        }
+
+        const speech = new SpeechSynthesisUtterance(part);
+
+        speech.lang = "en-US";
+        speech.rate = 0.95;
+        speech.pitch = 1;
+        speech.volume = 1;
+
+        speech.onend = function() {
+            index++;
+            speakNext();
+        };
+
+        speech.onerror = function(event) {
+            console.error("Speech error:", event.error);
+            setStatus("READY WHEN YOU ARE");
+        };
+
+        speechSynthesis.speak(speech);
+    }
+
+    speakNext();
+}
+
+/* VOICE INPUT */
+
+function listen() {
+
+    const Recognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        alert("Voice recognition is not supported. Please use Chrome.");
+        return;
+    }
+
+    if (isListening) return;
+
+    recognition = new Recognition();
+
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+
+        isListening = true;
+
+        document.getElementById("systemStatus").innerText =
+            "LISTENING";
+
+        setStatus("I'M LISTENING...", "listening");
+    };
+
+    recognition.onresult = function(event) {
+
+        const spokenText =
+            event.results[0][0].transcript;
+
+        document.getElementById("message").value =
+            spokenText;
+
+        sendCommand(spokenText);
+    };
+
+    recognition.onerror = function(event) {
+
+        console.error("Microphone error:", event.error);
+
+        isListening = false;
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ONLINE";
+
+        setStatus("VOICE ERROR: " + event.error);
+    };
+
+    recognition.onend = function() {
+
+        isListening = false;
+
+        if (
+            document.getElementById("statusText").innerText ===
+            "I'M LISTENING..."
+        ) {
+            setStatus("READY WHEN YOU ARE");
+            document.getElementById("systemStatus").innerText =
+                "SYSTEM ONLINE";
+        }
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        console.error(error);
+        isListening = false;
+        setStatus("MICROPHONE UNAVAILABLE");
+    }
+}
+
+/* STOP VOICE */
+
+function stopRecognitionOnly() {
+
+    if (recognition && isListening) {
+        try {
+            recognition.stop();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    isListening = false;
+}
+
+function stopVoice() {
+
+    stopRecognitionOnly();
+
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    setStatus("READY WHEN YOU ARE");
+
+    document.getElementById("systemStatus").innerText =
+        "SYSTEM ONLINE";
+}
+
+</script>
+<script type="module">
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+import {
+  getFirestore
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC2tagPCY0wc_2JuG7xU4gI3bBGZr7KtDs",
+  authDomain: "gen-lang-client-0133111891.firebaseapp.com",
+  projectId: "gen-lang-client-0133111891",
+  storageBucket: "gen-lang-client-0133111891.firebasestorage.app",
+  messagingSenderId: "573201742389",
+  appId: "1:573201742389:web:7755e302d30c15c488cf7c"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+
+window.NXSAuth = {
+  auth,
+  db,
+  googleProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+};
+
+console.log("NXS Firebase connected");
+</script>
+</script>
+</body>
+</html>

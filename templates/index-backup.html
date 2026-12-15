@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NXS — Personal Intelligence</title>
+
+<style>
+:root {
+    --cream: #FFF8E7;
+    --mint: #CFE1E6;
+    --purple: #4F3F8C;
+    --eggplant: #33082A;
+    --text: #29232B;
+    --muted: #817982;
+    --border: #E7DFD2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+header {
+    height: 70px;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--eggplant);
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: 3px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #648E76;
+}
+
+/* MAIN */
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 45px 25px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.intro h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    color: var(--eggplant);
+    margin: 0 0 12px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ORB */
+
+.orb-container {
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto 25px;
+    position: relative;
+}
+
+.orb-ring {
+    position: absolute;
+    width: 205px;
+    height: 205px;
+    border: 1px solid rgba(79,63,140,.2);
+    border-radius: 50%;
+    transition: transform .4s, border-color .4s;
+}
+
+.orb-ring.second {
+    width: 170px;
+    height: 170px;
+    border-color: rgba(51,8,42,.15);
+}
+
+.orb {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--purple);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--cream);
+    font-size: 36px;
+    font-weight: 300;
+    box-shadow: 0 10px 35px rgba(79,63,140,.15);
+    transition: transform .3s;
+}
+
+.orb span {
+    font-size: 35px;
+    letter-spacing: 2px;
+}
+
+.orb.listening {
+    animation: pulse 1.4s ease-in-out infinite;
+    background: var(--eggplant);
+}
+
+.orb.thinking {
+    animation: thinking 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes thinking {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.045); }
+}
+
+.orb-container.active .orb-ring {
+    animation: rotate 9s linear infinite;
+    border-color: rgba(79,63,140,.45);
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* STATUS */
+
+.status {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 2px;
+    text-align: center;
+    min-height: 20px;
+}
+
+/* RESPONSE */
+
+.response-area {
+    width: 100%;
+    max-width: 650px;
+    min-height: 100px;
+    margin: 20px auto;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.response-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.response {
+    color: var(--eggplant);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* CONTROLS */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.control-button {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform .2s, opacity .2s;
+}
+
+.control-button:hover {
+    transform: translateY(-3px);
+}
+
+.mic-button {
+    background: var(--purple);
+    color: white;
+}
+
+.stop-button {
+    background: var(--mint);
+    color: var(--eggplant);
+}
+
+.control-button svg {
+    width: 23px;
+    height: 23px;
+}
+
+.control-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* TEXT INPUT */
+
+.input-area {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: #FFFCF5;
+    border-radius: 18px;
+    padding: 7px 8px 7px 18px;
+    margin: 20px 0;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.input-area input::placeholder {
+    color: #A69DA3;
+}
+
+.send-button {
+    border: none;
+    background: var(--eggplant);
+    color: white;
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.send-button:hover {
+    opacity: .85;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 35px 18px 20px;
+    }
+
+    .orb-container {
+        margin: 30px auto 20px;
+    }
+
+    .response-area {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">NXS</div>
+
+    <div class="header-right">
+        <span class="status-dot"></span>
+        <span id="systemStatus">SYSTEM ONLINE</span>
+    </div>
+</header>
+
+<main>
+
+    <div class="intro">
+        <h1>Hello, I'm NXS.</h1>
+        <p>Your personal AI system. What would you like to do?</p>
+    </div>
+
+    <div class="orb-container" id="orbContainer">
+        <div class="orb-ring"></div>
+        <div class="orb-ring second"></div>
+
+        <div class="orb" id="orb">
+            <span>N</span>
+        </div>
+    </div>
+
+    <div class="status" id="statusText">
+        READY WHEN YOU ARE
+    </div>
+
+    <div class="response-area">
+        <div class="response-label" id="responseLabel">
+            NXS RESPONSE
+        </div>
+
+        <div class="response" id="output">
+            Start a voice conversation or type a message below.
+        </div>
+    </div>
+
+    <div class="controls">
+
+        <button class="control-button mic-button"
+                id="micButton"
+                onclick="listen()"
+                title="Start listening"
+                aria-label="Start listening">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round">
+                <rect x="9" y="2" width="6" height="13" rx="3"/>
+                <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+                <path d="M12 19v3"/>
+            </svg>
+
+        </button>
+
+        <button class="control-button stop-button"
+                onclick="stopVoice()"
+                title="Stop voice"
+                aria-label="Stop voice">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+
+        </button>
+
+    </div>
+
+    <div class="input-area">
+
+        <input id="message"
+               type="text"
+               placeholder="Message NXS..."
+               autocomplete="off"
+               onkeydown="if(event.key === 'Enter') sendCommand()">
+
+        <button class="send-button"
+                onclick="sendCommand()"
+                aria-label="Send message">
+            ↑
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    NXS PERSONAL INTELLIGENCE SYSTEM
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+let recognition = null;
+let isListening = false;
+
+function setStatus(text, state = "") {
+    document.getElementById("statusText").innerText = text;
+
+    const orb = document.getElementById("orb");
+    const container = document.getElementById("orbContainer");
+
+    orb.classList.remove("listening", "thinking");
+    container.classList.toggle("active", !!state);
+
+    if (state) {
+        orb.classList.add(state);
+    }
+}
+
+let history = [];
+
+async function sendCommand(text) {
+
+    const box = document.getElementById("message");
+    const message = (text || box.value).trim();
+
+    if (!message) return;
+
+    box.value = "";
+
+    stopRecognitionOnly();
+
+    document.getElementById("output").innerText =
+        "You: " + message;
+
+    document.getElementById("responseLabel").innerText =
+        "PROCESSING YOUR REQUEST";
+
+    document.getElementById("systemStatus").innerText =
+        "PROCESSING";
+
+    setStatus("THINKING", "thinking");
+
+    try {
+
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message, history: history })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.reply || "Server error.");
+        }
+
+        const reply = data.reply ||
+            "I received an empty response.";
+        history.push({ role: "user", content: message });
+        history.push({ role: "assistant", content: reply });
+        history = history.slice(-20);
+
+        document.getElementById("output").innerText =
+            reply;
+
+        document.getElementById("responseLabel").innerText =
+            "NXS RESPONSE";
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ONLINE";
+
+        setStatus("RESPONSE READY");
+
+        speakInChunks(reply);
+
+    } catch (error) {
+
+        console.error("NXS ERROR:", error);
+
+        document.getElementById("output").innerText =
+            error.message || "Unable to connect to NXS.";
+
+        document.getElementById("responseLabel").innerText =
+            "CONNECTION ERROR";
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ERROR";
+
+        setStatus("CONNECTION FAILED");
+    }
+}
+
+/* VOICE OUTPUT */
+
+function speakInChunks(text) {
+
+    if (!("speechSynthesis" in window)) return;
+
+    speechSynthesis.cancel();
+
+    const chunks =
+        text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+
+    let index = 0;
+
+    function speakNext() {
+
+        if (index >= chunks.length) {
+            setStatus("READY WHEN YOU ARE");
+            return;
+        }
+
+        const part = chunks[index].trim();
+
+        if (!part) {
+            index++;
+            speakNext();
+            return;
+        }
+
+        const speech = new SpeechSynthesisUtterance(part);
+
+        speech.lang = "en-US";
+        speech.rate = 0.95;
+        speech.pitch = 1;
+        speech.volume = 1;
+
+        speech.onend = function() {
+            index++;
+            speakNext();
+        };
+
+        speech.onerror = function(event) {
+            console.error("Speech error:", event.error);
+            setStatus("READY WHEN YOU ARE");
+        };
+
+        speechSynthesis.speak(speech);
+    }
+
+    speakNext();
+}
+
+/* VOICE INPUT */
+
+function listen() {
+
+    const Recognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        alert("Voice recognition is not supported. Please use Chrome.");
+        return;
+    }
+
+    if (isListening) return;
+
+    recognition = new Recognition();
+
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+
+        isListening = true;
+
+        document.getElementById("systemStatus").innerText =
+            "LISTENING";
+
+        setStatus("I'M LISTENING...", "listening");
+    };
+
+    recognition.onresult = function(event) {
+
+        const spokenText =
+            event.results[0][0].transcript;
+
+        document.getElementById("message").value =
+            spokenText;
+
+        sendCommand(spokenText);
+    };
+
+    recognition.onerror = function(event) {
+
+        console.error("Microphone error:", event.error);
+
+        isListening = false;
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ONLINE";
+
+        setStatus("VOICE ERROR: " + event.error);
+    };
+
+    recognition.onend = function() {
+
+        isListening = false;
+
+        if (
+            document.getElementById("statusText").innerText ===
+            "I'M LISTENING..."
+        ) {
+            setStatus("READY WHEN YOU ARE");
+            document.getElementById("systemStatus").innerText =
+                "SYSTEM ONLINE";
+        }
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        console.error(error);
+        isListening = false;
+        setStatus("MICROPHONE UNAVAILABLE");
+    }
+}
+
+/* STOP VOICE */
+
+function stopRecognitionOnly() {
+
+    if (recognition && isListening) {
+        try {
+            recognition.stop();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    isListening = false;
+}
+
+function stopVoice() {
+
+    stopRecognitionOnly();
+
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    setStatus("READY WHEN YOU ARE");
+
+    document.getElementById("systemStatus").innerText =
+        "SYSTEM ONLINE";
+}
+
+</script>
+<script type="module">
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+import {
+  getFirestore
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC2tagPCY0wc_2JuG7xU4gI3bBGZr7KtDs",
+  authDomain: "gen-lang-client-0133111891.firebaseapp.com",
+  projectId: "gen-lang-client-0133111891",
+  storageBucket: "gen-lang-client-0133111891.firebasestorage.app",
+  messagingSenderId: "573201742389",
+  appId: "1:573201742389:web:7755e302d30c15c488cf7c"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+
+window.NXSAuth = {
+  auth,
+  db,
+  googleProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+};
+
+console.log("NXS Firebase connected");
+</script>
+</script>
+</body>
+</html>

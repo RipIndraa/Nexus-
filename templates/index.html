@@ -1817,7 +1817,7 @@ async function sendCommand(text) {
         document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
         setStatus("RESPONSE READY");
 
-        speakInChunks(reply);
+        if (document.body.classList.contains("voice-mode")) speakInChunks(reply);
 
     } catch (error) {
         console.error("NXS ERROR:", error);
@@ -1832,62 +1832,72 @@ async function sendCommand(text) {
 
 /* VOICE OUTPUT */
 
-function speakInChunks(text) {
+let currentAudio = null;
+let voiceGeneration = 0;
 
-    if (!("speechSynthesis" in window)) return;
+async function speakInChunks(text) {
+    if (!document.body.classList.contains("voice-mode")) return;
 
-    speechSynthesis.cancel();
+    voiceGeneration++;
+    const generation = voiceGeneration;
 
-    const chunks =
-        text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
-
-    let index = 0;
-
-    function speakNext() {
-
-        if (index >= chunks.length) {
-            setStatus("READY WHEN YOU ARE");
-            return;
-        }
-
-        const part = chunks[index].trim();
-
-        if (!part) {
-            index++;
-            speakNext();
-            return;
-        }
-
-        const speech = new SpeechSynthesisUtterance(part);
-
-        speech.lang = "en-US";
-        speech.rate = 0.95;
-        speech.pitch = 1;
-        speech.volume = 1;
-
-        speech.onend = function() {
-            index++;
-            speakNext();
-        };
-
-        speech.onerror = function(event) {
-            console.error("Speech error:", event.error);
-            setStatus("READY WHEN YOU ARE");
-        };
-
-        speechSynthesis.speak(speech);
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
     }
 
-    speakNext();
+    try {
+        setStatus("NEXUS IS SPEAKING", "thinking");
+
+        const response = await fetch("/api/voice", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text })
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || "Voice generation failed.");
+        }
+
+        if (generation !== voiceGeneration) return;
+
+        const audioBlob = await response.blob();
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audio = new Audio(audioUrl);
+        currentAudio = audio;
+
+        audio.onended = () => {
+            URL.revokeObjectURL(audioUrl);
+            if (generation === voiceGeneration) {
+                currentAudio = null;
+                setStatus("READY WHEN YOU ARE");
+            }
+        };
+
+        audio.onerror = () => {
+            URL.revokeObjectURL(audioUrl);
+            if (generation === voiceGeneration) {
+                currentAudio = null;
+                setStatus("VOICE PLAYBACK ERROR");
+            }
+        };
+
+        await audio.play();
+
+    } catch (error) {
+        console.error("ELEVENLABS ERROR:", error);
+        if (generation === voiceGeneration) {
+            setStatus("VOICE ERROR: " + error.message);
+        }
+    }
 }
 
 /* VOICE INPUT */
 
 function listen() {
-
-    const Recognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
+    const Recognition = window.SpeechRecognition ||
+                        window.webkitSpeechRecognition;
 
     if (!Recognition) {
         alert("Voice recognition is not supported. Please use Chrome.");
@@ -1896,57 +1906,62 @@ function listen() {
 
     if (isListening) return;
 
-    recognition = new Recognition();
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        voiceGeneration++;
+    }
 
+    recognition = new Recognition();
     recognition.lang = "en-US";
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.continuous = false;
     recognition.maxAlternatives = 1;
 
+    let finalTranscript = "";
+
     recognition.onstart = function() {
-
         isListening = true;
-
-        document.getElementById("systemStatus").innerText =
-            "LISTENING";
-
+        document.getElementById("systemStatus").innerText = "LISTENING";
         setStatus("I'M LISTENING...", "listening");
     };
 
     recognition.onresult = function(event) {
+        let interim = "";
 
-        const spokenText =
-            event.results[0][0].transcript;
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+
+            if (event.results[i].isFinal) {
+                finalTranscript += transcript + " ";
+            } else {
+                interim += transcript;
+            }
+        }
 
         document.getElementById("message").value =
-            spokenText;
-
-        sendCommand(spokenText);
+            (finalTranscript + interim).trim();
     };
 
     recognition.onerror = function(event) {
-
         console.error("Microphone error:", event.error);
-
         isListening = false;
-
-        document.getElementById("systemStatus").innerText =
-            "SYSTEM ONLINE";
-
-        setStatus("VOICE ERROR: " + event.error);
+        document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
+        setStatus(event.error === "not-allowed"
+            ? "MICROPHONE PERMISSION DENIED"
+            : "VOICE ERROR: " + event.error);
     };
 
     recognition.onend = function() {
-
         isListening = false;
 
-        if (
-            document.getElementById("statusText").innerText ===
-            "I'M LISTENING..."
-        ) {
+        const spokenText = finalTranscript.trim();
+
+        if (spokenText) {
+            document.getElementById("message").value = spokenText;
+            sendCommand(spokenText);
+        } else {
+            document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
             setStatus("READY WHEN YOU ARE");
-            document.getElementById("systemStatus").innerText =
-                "SYSTEM ONLINE";
         }
     };
 
@@ -1975,15 +1990,21 @@ function stopRecognitionOnly() {
 }
 
 function stopVoice() {
-
     stopRecognitionOnly();
+
+    voiceGeneration++;
+
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+    }
 
     if ("speechSynthesis" in window) {
         speechSynthesis.cancel();
     }
 
     setStatus("READY WHEN YOU ARE");
-
     document.getElementById("systemStatus").innerText =
         "SYSTEM ONLINE";
 }

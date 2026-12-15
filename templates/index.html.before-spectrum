@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="Fmv-JnwDtAeopqI2R6jzs8qR-tkUy_2yD8xnvRgOvgA" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI — Your Personal AI Assistant</title>
+<meta name="description" content="Meet NEXUS, your personal AI assistant. Experience intelligent conversations through text and voice in one unified workspace.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="NEXUS AI — Your Personal AI Assistant">
+<meta property="og:description" content="Experience intelligent AI conversations through text and voice with NEXUS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nxs-assistant.onrender.com/">
+
+<style>
+
+/* NEXUS TEXT CHAT INTERFACE */
+#chatArea {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#output.chat-messages {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 18px;
+    scroll-behavior: smooth;
+}
+
+.chat-message {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.chat-message.user {
+    align-items: flex-end;
+}
+
+.chat-message.assistant {
+    align-items: flex-start;
+}
+
+.chat-role {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #4F3F8C;
+}
+
+.chat-bubble {
+    max-width: min(80%, 680px);
+    padding: 13px 17px;
+    border-radius: 18px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.user .chat-bubble {
+    background: #CFE1E6;
+    color: #172033;
+    border-bottom-right-radius: 5px;
+}
+
+.chat-message.assistant .chat-bubble {
+    background: transparent;
+    color: inherit;
+    padding-left: 0;
+}
+
+.nexus-welcome {
+    margin: auto;
+    text-align: center;
+    color: inherit;
+}
+
+.nexus-welcome h2 {
+    font-size: 28px;
+}
+
+.nexus-welcome p {
+    opacity: .65;
+}
+
+@media(max-width:700px) {
+    .chat-bubble {
+        max-width: 92%;
+    }
+}
+
+:root {
+    --bg: #33082A;
+    --panel: #4F3F8C;
+    --panel2: #4F3F8C;
+    --accent: #4F3F8C;
+    --accent2: #CFE1E6;
+    --text: #FFF8E7;
+    --muted: #CFE1E6;
+    --border: rgba(207, 225, 230, 0.20);
+}
+
+* { box-sizing: border-box; }
+
+
+
+
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+button, input { font: inherit; }
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: #33082A;
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    transition: width .25s;
+    overflow: hidden;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px 28px;
+}
+
+.brand-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--accent2);
+}
+
+.collapse-btn, .mobile-menu {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.new-chat, .nav-item, .settings-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 13px;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.new-chat {
+    background: var(--panel2);
+    margin-bottom: 30px;
+}
+
+.nav-label {
+    padding: 0 12px 10px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-item { margin-bottom: 5px; }
+
+.nav-item:hover, .settings-btn:hover {
+    background: var(--panel2);
+}
+
+.nav-item.active {
+    background: #302b50;
+    border-color: #49416d;
+    color: var(--accent2);
+}
+
+.nav-section { margin-bottom: 28px; }
+
+.recent-chats {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.recent-chat-item {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 3px 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.recent-chat-item:hover {
+    background: var(--panel2);
+}
+
+
+.settings-btn { margin-top: auto; }
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 70px;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-title {
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #66c99a;
+}
+
+.mobile-menu { display: none; }
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 55px 25px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro { text-align: center; margin-bottom: 28px; }
+
+.intro h1 {
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+.intro p, .voice-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.orb-container {
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto 20px;
+    position: relative;
+}
+
+
+
+
+
+
+
+
+
+
+.orb-container.active 
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes pulse {
+    50% { transform: scale(1.09); }
+}
+
+.status {
+    color: var(--accent2);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    min-height: 20px;
+}
+
+.response-area {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100px;
+    margin: 25px auto;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.response-label {
+    color: var(--accent2);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.response {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.input-area {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 10px 8px 18px;
+    margin: 15px 0;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 13px 0;
+}
+
+.input-area input::placeholder { color: var(--muted); }
+
+.send-button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 15px 0;
+}
+
+.control-button {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.mic-button { background: var(--accent); color: white; }
+.stop-button { background: var(--panel2); color: var(--text); }
+
+.voice-only { display: none; }
+body.voice-mode .voice-only { display: block; }
+body.voice-mode .text-only { display: none; }
+
+body.voice-mode main { justify-content: center; }
+
+body.voice-mode .intro { display: none; }
+
+.sidebar.collapsed { width: 76px; }
+.sidebar.collapsed .nav-text,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .recent-section,
+.sidebar.collapsed .new-chat span:not(:first-child),
+.sidebar.collapsed .settings-btn span {
+    display: none;
+}
+
+.sidebar.collapsed .brand { justify-content: center; padding-inline: 0; }
+.sidebar.collapsed .brand-logo { display: none; }
+.sidebar.collapsed .new-chat,
+.sidebar.collapsed .nav-item,
+.sidebar.collapsed .settings-btn {
+    justify-content: center;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: fixed;
+        z-index: 5;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        width: 260px;
+    }
+    .sidebar.mobile-open { transform: translateX(0); }
+    .mobile-menu { display: block; }
+    .topbar { padding: 0 16px; }
+    main { padding: 40px 16px 25px; }
+}
+.hidden { display: none !important; }
+
+/* NEXUS COSMIC MINIMAL THEME */
+:root {
+    --bg: #FFF8E7;
+    --panel: #CFE1E6;
+    --panel2: #CFE1E6;
+    --accent: #4F3F8C;
+    --accent2: #33082A;
+    --text: #33082A;
+    --muted: #33082A;
+    --border: rgba(51, 8, 42, 0.16);
+}
+
+html, body, .app, .workspace, main {
+    background: #FFF8E7 !important;
+    color: #33082A !important;
+    background-image: none !important;
+}
+
+.sidebar {
+    background: #FFF8E7 !important;
+    border-right: 1px solid rgba(51, 8, 42, 0.16) !important;
+}
+
+.topbar {
+    background: #FFF8E7 !important;
+    color: #33082A !important;
+    border-bottom: 1px solid rgba(51, 8, 42, 0.16) !important;
+}
+
+h1, h2, h3, p, label, .brand-logo,
+.nav-label, .nav-text, .settings-btn,
+#modeTitle, #output, #statusText {
+    color: #33082A;
+}
+
+.new-chat, .nav-item.active, .nav-item.selected,
+.mode-button.active, button.primary {
+    background: #4F3F8C !important;
+    color: #FFF8E7 !important;
+    border-color: #4F3F8C !important;
+}
+
+button {
+    background-image: none !important;
+}
+
+.new-chat:hover, .nav-item:hover, .settings-btn:hover {
+    background: #CFE1E6 !important;
+    color: #33082A !important;
+}
+
+input, textarea {
+    background: #CFE1E6 !important;
+    color: #33082A !important;
+    border: 1px solid rgba(51, 8, 42, 0.18) !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(51, 8, 42, 0.65) !important;
+}
+
+.voice-only 
+
+
+/* NEXUS COSMIC REFINEMENT V2 */
+
+/* Keep normal text neutral, headings eggplant */
+:root {
+    --text: #29242B;
+    --muted: #625B66;
+    --accent: #4F3F8C;
+    --accent2: #33082A;
+    --panel: #CFE1E6;
+    --panel2: #CFE1E6;
+}
+
+h1, h2, h3, .brand-logo, #modeTitle {
+    color: #33082A !important;
+}
+
+/* Sidebar: slate blue for new conversation and selection */
+.new-chat,
+.nav-item.active,
+.nav-item.selected,
+#textModeBtn.active,
+#voiceModeBtn.active {
+    background: #4F3F8C !important;
+    color: #FFF8E7 !important;
+    border-color: #4F3F8C !important;
+}
+
+.new-chat *,
+.nav-item.active *,
+.nav-item.selected *,
+#textModeBtn.active *,
+#voiceModeBtn.active * {
+    color: #FFF8E7 !important;
+}
+
+/* Keep unselected sidebar items subtle */
+.nav-item:not(.active):not(.selected),
+.settings-btn {
+    color: #29242B !important;
+}
+
+/* Voice orb: the one place where purple can stand out */
+.orb, #orb {
+    background: #4F3F8C !important;
+    border: 2px solid #33082A !important;
+    box-shadow: 0 0 28px rgba(79, 63, 140, 0.45) !important;
+}
+
+/* No purple blocks outside the orb and selected controls */
+
+
+/* NEXUS CHAT SPACING */
+.chat-message {
+    gap: 3px !important;
+}
+
+.chat-role {
+    margin: 0 4px 2px;
+    line-height: 1.2;
+}
+
+.chat-bubble {
+    margin-top: 0;
+}
+
+
+/* ===== NEXUS PROFESSIONAL CHAT DESIGN ===== */
+
+#chatArea {
+    background: #E9E2F4 !important;
+    border-radius: 16px;
+}
+
+#output.chat-messages {
+    background: #E9E2F4 !important;
+    gap: 22px !important;
+    padding: 28px 24px !important;
+}
+
+.chat-message {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    max-width: 100%;
+}
+
+.chat-role {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    color: #292633 !important;
+    margin: 0 4px 2px !important;
+    line-height: 1.2 !important;
+}
+
+.chat-bubble {
+    max-width: min(80%, 680px) !important;
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    line-height: 1.65 !important;
+    font-size: 15px !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* User messages */
+.chat-message.user .chat-bubble {
+    background: #292633 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #292633 !important;
+    border-bottom-right-radius: 4px !important;
+}
+
+/* NEXUS responses */
+.chat-message.assistant .chat-bubble {
+    background: #FFFFFF !important;
+    color: #24212B !important;
+    border: 1px solid #DDD7E6 !important;
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    border-bottom-left-radius: 4px !important;
+}
+
+/* Welcome screen */
+.nexus-welcome {
+    color: #292633 !important;
+}
+
+.nexus-welcome h2 {
+    color: #292633 !important;
+}
+
+.nexus-welcome p {
+    color: #625C6C !important;
+}
+
+@media (max-width: 700px) {
+    .chat-bubble {
+        max-width: 92% !important;
+    }
+
+    #output.chat-messages {
+        padding: 20px 12px !important;
+    }
+}
+
+/* ===== END CHAT DESIGN ===== */
+
+
+/* NEXUS INDEPENDENT CHAT SCROLL */
+#chatArea {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#output.chat-messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+#output.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+#output.chat-messages::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+#output.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* NEXUS INDEPENDENT SIDEBAR AND CHAT SCROLL */
+
+html, body {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+body {
+    min-height: 0;
+}
+
+.sidebar {
+    height: 100vh !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    flex-shrink: 0;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+.response-area,
+#chatArea {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+}
+
+#output.chat-messages {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+#output.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+#output.chat-messages::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+
+/* ===== NEXUS FIXED APP LAYOUT ===== */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+.app {
+    display: flex !important;
+    width: 100%;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.sidebar {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    flex-shrink: 0;
+}
+
+.workspace {
+    height: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.topbar {
+    flex: 0 0 70px !important;
+}
+
+main {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    width: 100% !important;
+    max-width: 950px !important;
+    margin: 0 auto !important;
+    padding: 18px 25px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+}
+
+main > .intro.text-only {
+    flex-shrink: 0;
+    margin-bottom: 12px !important;
+}
+
+#chatArea,
+.response-area {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 0 auto 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+#output.chat-messages {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    width: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+.input-area {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 0 auto 8px !important;
+}
+
+.sidebar::-webkit-scrollbar,
+#output::-webkit-scrollbar {
+    width: 7px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+#output::-webkit-scrollbar-thumb {
+    background: #B8ADC9;
+    border-radius: 10px;
+}
+
+body.voice-mode main {
+    overflow-y: auto !important;
+}
+
+body.voice-mode #chatArea {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 15px 12px 12px !important;
+    }
+
+    .sidebar {
+        height: 100dvh !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* ===== END FIXED APP LAYOUT ===== */
+
+
+.recent-chat-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+.recent-chat-row .recent-chat-item {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+.recent-chat-delete {
+    border: none;
+    background: transparent;
+    color: #8b8498;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 21px;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+.recent-chat-delete:hover {
+    background: #f1e5e8;
+    color: #b4233b;
+}
+
+
+/* ===== NEXUS SPECTRUM ===== */
+.orb-container {
+    width:280px;height:280px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    margin:35px auto;isolation:isolate;
+}
+.orb-ring {
+    position:absolute;width:245px;height:245px;border-radius:50%;
+    border:2px solid transparent;
+    background:linear-gradient(#111426,#111426) padding-box,
+    conic-gradient(from 0deg,#7657ff,#00cfff,#ff65cf,#7657ff) border-box;
+    animation:spectrumRotate 7s linear infinite;
+    filter:drop-shadow(0 0 12px #795cff);
+}
+.orb-ring.second {
+    width:210px;height:210px;opacity:.65;
+    animation:spectrumRotate 5s linear infinite reverse;
+}
+.orb {
+    width:155px;height:155px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    background:
+    radial-gradient(circle at 35% 30%,#a8eaff,transparent 25%),
+    radial-gradient(circle at 70% 65%,#d34cff,transparent 38%),
+    radial-gradient(circle at 40% 75%,#245cff,transparent 45%),#17142e;
+    box-shadow:0 0 25px #7657ff,0 0 65px #543dca,inset 0 0 25px #a88aff;
+    animation:spectrumFloat 4s ease-in-out infinite;
+}
+.orb span {
+    font-size:42px;font-weight:300;color:white;
+    text-shadow:0 0 20px white;z-index:2;
+}
+.orb::before,.orb::after {
+    content:"";position:absolute;inset:-50%;
+    background:conic-gradient(transparent,#00d9ff,#a855f7,#ff65cf,transparent 65%);
+    animation:spectrumRotate 4s linear infinite;opacity:.75;
+}
+.orb::after {animation-duration:6s;filter:blur(18px);opacity:.55;}
+.orb.listening {animation:spectrumListen 1.3s ease-in-out infinite;}
+.orb.thinking {animation:spectrumThink .8s linear infinite;}
+.orb-container.active .orb-ring {filter:drop-shadow(0 0 22px #00d9ff);}
+@keyframes spectrumRotate {to{transform:rotate(360deg);}}
+@keyframes spectrumFloat {50%{transform:scale(1.06);}}
+@keyframes spectrumListen {
+    50%{transform:scale(1.13);box-shadow:0 0 45px #00d9ff,0 0 90px #7657ff;}
+}
+@keyframes spectrumThink {to{transform:rotate(360deg) scale(1.08);}}
+
+</style>
+</head>
+
+<body>
+<button id="nxsAccountBtn">Account / Sign in</button>
+
+<div id="nxsAuthOverlay">
+  <div id="nxsAuthCard">
+    <button id="nxsAuthClose">×</button>
+    <h2>NEXUS ACCOUNT</h2>
+    <p id="nxsAuthSubtitle">Sign in to your NEXUS account.</p>
+
+    <div id="nxsProfileFields" style="display:none">
+      <input id="nxsDisplayName" type="text"
+             placeholder="What should NEXUS call you?"
+             autocomplete="given-name">
+
+      <div style="display:flex;gap:8px">
+        <input id="nxsBirthDay" type="number"
+               placeholder="Day" min="1" max="31">
+        <input id="nxsBirthMonth" type="number"
+               placeholder="Month" min="1" max="12">
+        <input id="nxsBirthYear" type="number"
+               placeholder="Year" min="1900" max="2026">
+      </div>
+    </div>
+
+    <input id="nxsEmail" type="email"
+           placeholder="Email address" autocomplete="email">
+
+    <input id="nxsPassword" type="password"
+           placeholder="Password" autocomplete="current-password">
+
+    <button class="nxsAuthAction" id="nxsEmailAction">
+      Sign In
+    </button>
+
+    <button class="nxsAuthAction nxsGoogle" id="nxsGoogleAction">
+      Continue with Google
+    </button>
+
+    <p style="text-align:center;font-size:13px">
+      <span id="nxsSwitchText">New to NEXUS?</span>
+      <span id="nxsAuthSwitch">Create account</span>
+    </p>
+
+    <p id="nxsAuthMessage"></p>
+    <p id="nxsSignedIn" style="font-size:13px"></p>
+    <button id="nxsLogout" class="nxsAuthAction"
+            style="display:none;background:#777">
+      Sign Out
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const overlay = document.getElementById("nxsAuthOverlay");
+  const message = document.getElementById("nxsAuthMessage");
+  const action = document.getElementById("nxsEmailAction");
+  const switchBtn = document.getElementById("nxsAuthSwitch");
+  const subtitle = document.getElementById("nxsAuthSubtitle");
+  const email = document.getElementById("nxsEmail");
+  const password = document.getElementById("nxsPassword");
+
+  let mode = "login";
+  let authAPI = null;
+
+  document.getElementById("nxsAccountBtn").onclick =
+    () => overlay.style.display = "flex";
+
+  document.getElementById("nxsAuthClose").onclick =
+    () => overlay.style.display = "none";
+
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) overlay.style.display = "none";
+  });
+
+  switchBtn.onclick = () => {
+    mode = mode === "login" ? "signup" : "login";
+
+    action.textContent = mode === "login" ? "Sign In" : "Create Account";
+    switchBtn.textContent = mode === "login" ? "Create account" : "Sign in";
+    subtitle.textContent = mode === "login"
+      ? "Sign in to your NEXUS account."
+      : "Create your personal NEXUS account.";
+
+    document.getElementById("nxsProfileFields").style.display =
+      mode === "signup" ? "block" : "none";
+
+    password.autocomplete =
+      mode === "login" ? "current-password" : "new-password";
+
+    message.textContent = "";
+  };
+
+  function showError(error) {
+    const errors = {
+      "auth/email-already-in-use": "This email already has an account.",
+      "auth/invalid-email": "Please enter a valid email.",
+      "auth/weak-password": "Choose a stronger password.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/popup-closed-by-user": "Google sign-in was cancelled.",
+      "auth/popup-blocked": "Allow pop-ups and try again."
+    };
+
+    message.textContent =
+      errors[error.code] || error.message || "Something went wrong.";
+  }
+
+  action.onclick = async () => {
+    if (!authAPI) {
+      message.textContent = "Connecting to Firebase...";
+      return;
+    }
+
+    const e = email.value.trim();
+    const p = password.value;
+
+    if (!e || !p) {
+      message.textContent = "Enter your email and password.";
+      return;
+    }
+
+    let profile = null;
+
+    if (mode === "signup") {
+      const name = document.getElementById("nxsDisplayName").value.trim();
+      const day = Number(document.getElementById("nxsBirthDay").value);
+      const month = Number(document.getElementById("nxsBirthMonth").value);
+      const year = Number(document.getElementById("nxsBirthYear").value);
+
+      const birthday = new Date(year, month - 1, day);
+
+      if (!name || !day || !month || !year) {
+        message.textContent = "Complete your name and birthday.";
+        return;
+      }
+
+      if (
+        birthday.getFullYear() !== year ||
+        birthday.getMonth() !== month - 1 ||
+        birthday.getDate() !== day ||
+        year < 1900 ||
+        year > new Date().getFullYear()
+      ) {
+        message.textContent = "Please enter a valid birthday.";
+        return;
+      }
+
+      profile = {
+        displayName: name,
+        birthDay: day,
+        birthMonth: month,
+        birthYear: year
+      };
+    }
+
+    action.disabled = true;
+    message.textContent = "Please wait...";
+
+    try {
+      if (mode === "signup") {
+        const credential =
+          await authAPI.createUserWithEmailAndPassword(
+            authAPI.auth, e, p
+          );
+
+        await authAPI.setDoc(
+          authAPI.doc(authAPI.db, "users", credential.user.uid),
+          {
+            ...profile,
+            email: e,
+            createdAt: new Date().toISOString()
+          }
+        );
+      } else {
+        await authAPI.signInWithEmailAndPassword(
+          authAPI.auth, e, p
+        );
+      }
+
+      message.textContent = "Authentication successful!";
+    } catch (error) {
+      showError(error);
+    } finally {
+      action.disabled = false;
+    }
+  };
+
+  document.getElementById("nxsGoogleAction").onclick = async () => {
+    if (!authAPI) {
+      message.textContent = "Connecting to Firebase...";
+      return;
+    }
+
+    try {
+      message.textContent = "Opening Google sign-in...";
+
+      const result = await authAPI.signInWithPopup(
+        authAPI.auth, authAPI.googleProvider
+      );
+
+      const user = result.user;
+      const profileRef = authAPI.doc(
+        authAPI.db, "users", user.uid
+      );
+
+      const existing = await authAPI.getDoc(profileRef);
+
+      if (!existing.exists()) {
+        message.textContent =
+          "Google connected! Please create your NEXUS profile.";
+
+        mode = "signup";
+        document.getElementById("nxsProfileFields").style.display = "block";
+        document.getElementById("nxsDisplayName").value =
+          user.displayName || "";
+
+        subtitle.textContent = "Complete your NEXUS profile.";
+        email.value = user.email || "";
+        password.style.display = "none";
+        action.textContent = "Save Profile";
+        overlay.style.display = "flex";
+
+        action.onclick = async () => {
+          const name = document.getElementById("nxsDisplayName").value.trim();
+          const day = Number(document.getElementById("nxsBirthDay").value);
+          const month = Number(document.getElementById("nxsBirthMonth").value);
+          const year = Number(document.getElementById("nxsBirthYear").value);
+          const date = new Date(year, month - 1, day);
+
+          if (!name || !day || !month || !year ||
+              date.getFullYear() !== year ||
+              date.getMonth() !== month - 1 ||
+              date.getDate() !== day ||
+              year < 1900 || year > new Date().getFullYear()) {
+            message.textContent = "Enter a valid name and birthday.";
+            return;
+          }
+
+          action.disabled = true;
+          try {
+            await authAPI.setDoc(profileRef, {
+              displayName: name,
+              birthDay: day,
+              birthMonth: month,
+              birthYear: year,
+              email: user.email || "",
+              createdAt: new Date().toISOString()
+            });
+            message.textContent = "NEXUS profile saved!";
+            overlay.style.display = "none";
+            window.location.reload();
+          } catch (error) {
+            showError(error);
+          } finally {
+            action.disabled = false;
+          }
+        };
+      } else {
+        message.textContent = "Google sign-in successful!";
+      }
+    } catch (error) {
+      showError(error);
+    }
+  };
+
+  document.getElementById("nxsLogout").onclick = async () => {
+    if (authAPI) {
+      try {
+        await authAPI.signOut(authAPI.auth);
+        message.textContent = "Signed out successfully.";
+      } catch (error) {
+        showError(error);
+      }
+    }
+  };
+
+  function connectFirebase() {
+    if (!window.NXSAuth) return false;
+
+    authAPI = window.NXSAuth;
+
+    authAPI.onAuthStateChanged(authAPI.auth, user => {
+      const signedIn = !!user;
+
+      document.getElementById("nxsSignedIn").textContent =
+        signedIn ? "Signed in as: " + user.email : "Not signed in.";
+
+      document.getElementById("nxsLogout").style.display =
+        signedIn ? "block" : "none";
+
+      document.getElementById("nxsAccountBtn").textContent =
+        signedIn ? "My Account" : "Account / Sign in";
+    });
+
+    return true;
+  }
+
+  let attempts = 0;
+  const timer = setInterval(() => {
+    attempts++;
+
+    if (connectFirebase() || attempts >= 100) {
+      clearInterval(timer);
+      if (!authAPI) {
+        message.textContent = "Firebase connection unavailable. Refresh the page.";
+      }
+    }
+  }, 200);
+})();
+</script>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <span class="brand-logo">NXS</span>
+        <button class="collapse-btn" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <button class="new-chat" onclick="newConversation()">
+        <span>＋</span><span class="nav-text">New conversation</span>
+    </button>
+
+    <div class="nav-section">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" id="textModeBtn" onclick="switchMode('text')">
+            <span>▤</span><span class="nav-text">NEXUS TEXT</span>
+        </button>
+        <button class="nav-item" id="voiceModeBtn" onclick="switchMode('voice')">
+            <span>◉</span><span class="nav-text">NEXUS VOICE</span>
+        </button>
+    </div>
+
+    <div class="nav-section recent-section">
+        <div class="nav-label">RECENT CONVERSATIONS</div>
+        <div class="recent-chats" id="recentChats">No conversations yet</div>
+    </div>
+
+    <button class="settings-btn" onclick="alert('Settings coming soon')">
+        ⚙ <span class="nav-text">Settings</span>
+    </button>
+</aside>
+
+<div class="workspace">
+    <header class="topbar">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="modeTitle">NEXUS TEXT</div>
+        <div class="header-right">
+            <span class="status-dot"></span>
+            <span id="systemStatus">SYSTEM ONLINE</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="intro text-only">
+            <h1>What can I help with?</h1>
+            <p>Your intelligence. One conversation away.</p>
+        </div>
+
+        <div class="voice-only">
+            <div class="intro">
+                <h1>NEXUS VOICE</h1>
+                <p class="voice-subtitle">Speak naturally. I'm listening.</p>
+            </div>
+
+            <div class="orb-container" id="orbContainer">
+                <div class="orb-ring"></div>
+                <div class="orb-ring second"></div>
+                <div class="orb" id="orb"><span>N</span></div>
+            </div>
+
+            <div class="status" id="statusText">READY WHEN YOU ARE</div>
+
+            <div class="controls">
+                <button class="control-button mic-button" id="micButton"
+                        onclick="listen()" title="Start listening"
+                        aria-label="Start listening">🎙</button>
+                <button class="control-button stop-button"
+                        onclick="stopVoice()" title="Stop voice"
+                        aria-label="Stop voice">■</button>
+            </div>
+        </div>
+
+        <div class="response-area" id="chatArea">
+            <div class="chat-messages" id="output">
+                <div class="nexus-welcome">
+                    <h2>What can I help with?</h2>
+                    <p>Your intelligence. One conversation away.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area text-only">
+            <input id="message" type="text" placeholder="Message NEXUS..."
+                   autocomplete="off"
+                   onkeydown="if(event.key === 'Enter') sendCommand()">
+            <button class="send-button" onclick="sendCommand()"
+                    aria-label="Send message">↑</button>
+        </div>
+    </main>
+</div>
+</div>
+
+<script>
+"use strict";
+
+function switchMode(mode) {
+    document.body.classList.toggle("voice-mode", mode === "voice");
+    document.getElementById("modeTitle").innerText =
+        mode === "voice" ? "NEXUS VOICE" : "NEXUS TEXT";
+    document.getElementById("textModeBtn").classList.toggle("active", mode === "text");
+    document.getElementById("voiceModeBtn").classList.toggle("active", mode === "voice");
+    if (mode !== "voice" && typeof stopRecognitionOnly === "function") {
+        stopRecognitionOnly();
+    }
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    if (window.innerWidth <= 700) {
+        sidebar.classList.toggle("mobile-open");
+    } else {
+        sidebar.classList.toggle("collapsed");
+    }
+}
+
+function newConversation() {
+    if (typeof stopVoice === "function") stopVoice();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+
+    history = [];
+    chatMessages = [];
+    currentChatId = null;
+
+    document.getElementById("output").innerText =
+        "Hello. I'm NEXUS. What would you like to explore?";
+    document.getElementById("responseLabel").innerText = "NEXUS RESPONSE";
+    document.getElementById("message").value = "";
+    document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
+    if (typeof setStatus === "function") setStatus("READY WHEN YOU ARE");
+
+    if (window.innerWidth <= 700) {
+        document.getElementById("sidebar").classList.remove("mobile-open");
+    }
+}
+
+
+
+let recognition = null;
+let isListening = false;
+
+function setStatus(text, state = "") {
+    document.getElementById("statusText").innerText = text;
+
+    const orb = document.getElementById("orb");
+    const container = document.getElementById("orbContainer");
+
+    orb.classList.remove("listening", "thinking");
+    container.classList.toggle("active", !!state);
+
+    if (state) {
+        orb.classList.add(state);
+    }
+}
+
+let history = [];
+
+let chatMessages = [];
+let currentChatId = null;
+let currentUser = null;
+
+async function refreshRecentChats() {
+    const list = document.getElementById("recentChats");
+    if (!list || !currentUser) return;
+    list.innerHTML = "";
+    try {
+        const chats = await window.NXSChatStore.listChats();
+        if (!chats.length) {
+            list.textContent = "No conversations yet";
+            return;
+        }
+
+        chats.forEach(chat => {
+            const row = document.createElement("div");
+            row.className = "recent-chat-row";
+
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "recent-chat-item";
+            item.textContent = chat.title || "New conversation";
+            item.onclick = () => openConversation(chat.id);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "recent-chat-delete";
+            remove.textContent = "×";
+            remove.title = "Delete conversation";
+
+            remove.onclick = async (event) => {
+                event.stopPropagation();
+
+                if (!confirm("Permanently delete this conversation?")) return;
+
+                try {
+                    await window.NXSChatStore.deleteChat(chat.id);
+
+                    if (currentChatId === chat.id) {
+                        currentChatId = null;
+                        chatMessages = [];
+                        history = [];
+                        document.getElementById("output").textContent =
+                            "Hello. I'm NEXUS. What would you like to explore?";
+                    }
+
+                    await refreshRecentChats();
+                } catch (error) {
+                    console.error("Delete error:", error);
+                    alert("Could not delete conversation.");
+                }
+            };
+
+            row.appendChild(item);
+            row.appendChild(remove);
+            list.appendChild(row);
+        });
+    } catch (error) {
+        console.error("Recent chats error:", error);
+    }
+}
+
+async function handleNXSAuthChange(user) {
+    currentUser = user || null;
+    await refreshRecentChats();
+}
+window.handleNXSAuthChange = handleNXSAuthChange;
+
+async function openConversation(chatId) {
+    if (!currentUser) return;
+    try {
+        const chat = await window.NXSChatStore.loadChat(chatId);
+        if (!chat) return;
+        currentChatId = chatId;
+        chatMessages = Array.isArray(chat.messages) ? chat.messages : [];
+        history = chatMessages.slice(-20);
+        const output = document.getElementById("output");
+        output.innerHTML = "";
+        chatMessages.forEach(m => addChatMessage(m.role, m.content));
+        if (!chatMessages.length) {
+            output.textContent = "Hello. I'm NEXUS. What would you like to explore?";
+        }
+    } catch (error) {
+        console.error("Open chat error:", error);
+    }
+}
+
+
+function addChatMessage(role, content) {
+    const output = document.getElementById("output");
+    const welcome = output.querySelector(".nexus-welcome");
+
+    if (welcome) welcome.remove();
+
+    const message = document.createElement("div");
+    message.className = "chat-message " + role;
+
+    const label = document.createElement("div");
+    label.className = "chat-role";
+    label.textContent = role === "user" ? "YOU" : "NEXUS";
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = content;
+
+    message.appendChild(label);
+    message.appendChild(bubble);
+    output.appendChild(message);
+
+    output.scrollTop = output.scrollHeight;
+    return bubble;
+}
+
+
+
+async function sendCommand(text) {
+    const box = document.getElementById("message");
+    const message = (text || box.value).trim();
+
+    if (!message) return;
+
+    box.value = "";
+    stopRecognitionOnly();
+
+    addChatMessage("user", message);
+
+    document.getElementById("systemStatus").innerText = "PROCESSING";
+    setStatus("THINKING", "thinking");
+
+    const thinkingBubble = addChatMessage("assistant", "Thinking...");
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message,
+                history: history
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.reply || "Server error.");
+        }
+
+        const reply = data.reply || "I received an empty response.";
+
+        history.push({ role: "user", content: message });
+        history.push({ role: "assistant", content: reply });
+        history = history.slice(-20);
+
+        thinkingBubble.textContent = reply;
+
+        chatMessages.push(
+            { role: "user", content: message },
+            { role: "assistant", content: reply }
+        );
+
+        if (currentUser && window.NXSChatStore) {
+            try {
+                if (!currentChatId) {
+                    currentChatId = window.NXSChatStore.newChatId();
+                }
+
+                await window.NXSChatStore.saveChat(currentChatId, {
+                    title: chatMessages.find(m => m.role === "user")?.content?.slice(0, 60) || "New conversation",
+                    messages: chatMessages.slice(-100),
+                    updatedAt: Date.now()
+                });
+
+                await refreshRecentChats();
+            } catch (saveError) {
+                console.error("Chat save failed:", saveError);
+            }
+        }
+
+        document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
+        setStatus("RESPONSE READY");
+
+        speakInChunks(reply);
+
+    } catch (error) {
+        console.error("NXS ERROR:", error);
+
+        thinkingBubble.textContent =
+            error.message || "Unable to connect to NEXUS.";
+
+        document.getElementById("systemStatus").innerText = "SYSTEM ERROR";
+        setStatus("CONNECTION FAILED");
+    }
+}
+
+/* VOICE OUTPUT */
+
+function speakInChunks(text) {
+
+    if (!("speechSynthesis" in window)) return;
+
+    speechSynthesis.cancel();
+
+    const chunks =
+        text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+
+    let index = 0;
+
+    function speakNext() {
+
+        if (index >= chunks.length) {
+            setStatus("READY WHEN YOU ARE");
+            return;
+        }
+
+        const part = chunks[index].trim();
+
+        if (!part) {
+            index++;
+            speakNext();
+            return;
+        }
+
+        const speech = new SpeechSynthesisUtterance(part);
+
+        speech.lang = "en-US";
+        speech.rate = 0.95;
+        speech.pitch = 1;
+        speech.volume = 1;
+
+        speech.onend = function() {
+            index++;
+            speakNext();
+        };
+
+        speech.onerror = function(event) {
+            console.error("Speech error:", event.error);
+            setStatus("READY WHEN YOU ARE");
+        };
+
+        speechSynthesis.speak(speech);
+    }
+
+    speakNext();
+}
+
+/* VOICE INPUT */
+
+function listen() {
+
+    const Recognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        alert("Voice recognition is not supported. Please use Chrome.");
+        return;
+    }
+
+    if (isListening) return;
+
+    recognition = new Recognition();
+
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+
+        isListening = true;
+
+        document.getElementById("systemStatus").innerText =
+            "LISTENING";
+
+        setStatus("I'M LISTENING...", "listening");
+    };
+
+    recognition.onresult = function(event) {
+
+        const spokenText =
+            event.results[0][0].transcript;
+
+        document.getElementById("message").value =
+            spokenText;
+
+        sendCommand(spokenText);
+    };
+
+    recognition.onerror = function(event) {
+
+        console.error("Microphone error:", event.error);
+
+        isListening = false;
+
+        document.getElementById("systemStatus").innerText =
+            "SYSTEM ONLINE";
+
+        setStatus("VOICE ERROR: " + event.error);
+    };
+
+    recognition.onend = function() {
+
+        isListening = false;
+
+        if (
+            document.getElementById("statusText").innerText ===
+            "I'M LISTENING..."
+        ) {
+            setStatus("READY WHEN YOU ARE");
+            document.getElementById("systemStatus").innerText =
+                "SYSTEM ONLINE";
+        }
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        console.error(error);
+        isListening = false;
+        setStatus("MICROPHONE UNAVAILABLE");
+    }
+}
+
+/* STOP VOICE */
+
+function stopRecognitionOnly() {
+
+    if (recognition && isListening) {
+        try {
+            recognition.stop();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    isListening = false;
+}
+
+function stopVoice() {
+
+    stopRecognitionOnly();
+
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    setStatus("READY WHEN YOU ARE");
+
+    document.getElementById("systemStatus").innerText =
+        "SYSTEM ONLINE";
+}
+
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
+  getDocs,
+  query,
+  orderBy,
+  limit,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC2tagPCY0wc_2JuG7xU4gI3bBGZr7KtDs",
+  authDomain: "gen-lang-client-0133111891.firebaseapp.com",
+  projectId: "gen-lang-client-0133111891",
+  storageBucket: "gen-lang-client-0133111891.firebasestorage.app",
+  messagingSenderId: "573201742389",
+  appId: "1:573201742389:web:7755e302d30c15c488cf7c"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+onAuthStateChanged(auth, user => window.handleNXSAuthChange?.(user));
+
+
+window.NXSChatStore = {
+    newChatId() {
+        return doc(collection(db, "users", auth.currentUser.uid, "chats")).id;
+    },
+    async saveChat(chatId, data) {
+        const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
+        await setDoc(ref, data, { merge: true });
+    },
+    async listChats() {
+        const ref = collection(db, "users", auth.currentUser.uid, "chats");
+        const q = query(ref, orderBy("updatedAt", "desc"), limit(30));
+        const snap = await getDocs(q);
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+    async loadChat(chatId) {
+        const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
+        const snap = await getDoc(ref);
+        return snap.exists() ? snap.data() : null;
+    },
+    async deleteChat(chatId) {
+        const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
+        await deleteDoc(ref);
+    }
+};
+
+window.NXSAuth = {
+  auth,
+  db,
+  googleProvider,
+  doc,
+  setDoc,
+  getDoc,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+};
+
+console.log("NXS Firebase connected");
+</script>
+<style>
+#nxsAccountBtn {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 9000;
+  padding: 11px 18px;
+  border: 1px solid #CFE1E6;
+  border-radius: 12px;
+  background: #4F3F8C;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+#nxsAuthOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(15,18,35,.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#nxsAuthCard {
+  width: min(400px, 100%);
+  background: #FFF8E7;
+  color: #252238;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 70px #0004;
+  font-family: Arial, sans-serif;
+}
+#nxsAuthCard h2 { margin-top: 0; color: #33082A; }
+#nxsAuthCard input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #CFE1E6;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+}
+.nxsAuthAction {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #4F3F8C;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.nxsGoogle {
+  background: #33082A;
+}
+#nxsAuthMessage {
+  font-size: 13px;
+  min-height: 20px;
+  overflow-wrap: anywhere;
+}
+#nxsAuthClose {
+  float: right;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+#nxsAuthSwitch {
+  color: #4F3F8C;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</body>
+</html>
+
+<!-- WRITE TEST -->

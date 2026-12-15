@@ -1,4 +1,5 @@
 import os
+os.environ["SSL_CERT_FILE"] = __import__("certifi").where()
 from dotenv import load_dotenv
 load_dotenv(override=True)
 import os
@@ -6,7 +7,7 @@ import json
 import urllib.request
 import urllib.error
 
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, Response
 
 app = Flask(__name__)
 
@@ -90,6 +91,54 @@ def chat():
     except Exception as e:
         print("JARVIS ERROR:", str(e))
         return jsonify({"reply": "JARVIS encountered an error. Check Terminal."}), 500
+
+
+
+
+@app.route("/api/voice", methods=["POST"])
+def voice():
+    try:
+        data = request.get_json() or {}
+        text = str(data.get("text", "")).strip()
+
+        if not text:
+            return jsonify({"error": "No text received."}), 400
+        if len(text) > 2000:
+            return jsonify({"error": "Text is too long."}), 400
+
+        api_key = os.environ.get("ELEVENLABS_API_KEY")
+        if not api_key:
+            return jsonify({"error": "ElevenLabs API key is missing."}), 500
+
+        voice_id = "nPczCjzI2devNBz1zQrb"
+        url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
+
+        payload = {
+            "text": text,
+            "model_id": "eleven_multilingual_v2"
+        }
+
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "xi-api-key": api_key
+            },
+            method="POST"
+        )
+
+        with urllib.request.urlopen(req, timeout=60) as response:
+            audio_data = response.read()
+
+        return Response(audio_data, mimetype="audio/mpeg")
+
+    except urllib.error.HTTPError as e:
+        print("ELEVENLABS ERROR:", e.read().decode("utf-8", errors="replace"))
+        return jsonify({"error": "ElevenLabs voice request failed."}), 500
+    except Exception as e:
+        print("VOICE ERROR:", str(e))
+        return jsonify({"error": "Voice generation failed."}), 500
 
 
 if __name__ == "__main__":
