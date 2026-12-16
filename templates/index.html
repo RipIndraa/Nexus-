@@ -1150,22 +1150,158 @@ body.voice-mode #chatArea {
 }
 
 
-/* NXS DARK SCHEME */
-html.nxs-dark body { background:#171923 !important; color:#f1eff8 !important; }
-html.nxs-dark .sidebar { background:#202230 !important; color:#f1eff8 !important; }
-html.nxs-dark .chat-area, html.nxs-dark main { background:#171923 !important; }
-html.nxs-dark .chat-message .chat-bubble { background:#292b3a !important; color:#f5f3fa !important; }
-html.nxs-dark .nxs-settings-window { background:#222433 !important; color:#f1eff8 !important; }
-html.nxs-dark .nxs-settings-nav { background:#1b1e2b !important; }
-html.nxs-dark .nxs-settings-content p,
-html.nxs-dark .nxs-settings-option span { color:#b9b5c9 !important; }
-html.nxs-dark .nxs-settings-option { background:#2b2e40 !important; border-color:#41445a !important; }
-html.nxs-dark .nxs-settings-tab { color:#d8d3e6 !important; }
-html.nxs-dark .nxs-settings-tab.active { background:#4F3F8C !important; color:white !important; }
-html.nxs-dark input, html.nxs-dark textarea { background:#292b3a !important; color:white !important; border-color:#494b60 !important; }
-html.nxs-dark .chat-role { color:#d8d3e6 !important; }
+/* NEXUS PURE BLACK DARK MODE */
 
-</style>
+html.nxs-dark,
+html.nxs-dark body {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html.nxs-dark body,
+html.nxs-dark body * {
+  color: #fff !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-color: #fff !important;
+}
+
+/* Chat workspace */
+html.nxs-dark .sidebar,
+html.nxs-dark main,
+html.nxs-dark .chat-area,
+html.nxs-dark .chat-messages,
+html.nxs-dark .input-area,
+html.nxs-dark .chat-message,
+html.nxs-dark .chat-bubble,
+html.nxs-dark #output,
+html.nxs-dark #message,
+html.nxs-dark .input-area input,
+html.nxs-dark .input-area textarea {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* All buttons and controls */
+html.nxs-dark button,
+html.nxs-dark input,
+html.nxs-dark textarea,
+html.nxs-dark select,
+html.nxs-dark .control-button,
+html.nxs-dark .send-button,
+html.nxs-dark .mic-button {
+  background: #000 !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+}
+
+/* Every icon and SVG */
+html.nxs-dark svg,
+html.nxs-dark svg *,
+html.nxs-dark i,
+html.nxs-dark .icon,
+html.nxs-dark .orb-container,
+html.nxs-dark #orb,
+html.nxs-dark #orb::before,
+html.nxs-dark #orb::after {
+  color: #fff !important;
+  fill: #fff !important;
+  stroke: #fff !important;
+  background: #000 !important;
+  background-image: none !important;
+}
+
+/* Settings and account overlays */
+html.nxs-dark .nxs-settings-overlay,
+html.nxs-dark .nxs-settings-window,
+html.nxs-dark .nxs-settings-nav,
+html.nxs-dark .nxs-settings-content,
+html.nxs-dark .nxs-settings-option,
+html.nxs-dark #nxsAuthOverlay,
+html.nxs-dark #nxsAuthCard {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* Remove coloured active states */
+html.nxs-dark .nxs-settings-tab.active,
+html.nxs-dark button:hover {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+html.nxs-dark ::placeholder {
+  color: #fff !important;
+  opacity: .65;
+}
+
+/* FINAL NEXUS BLACKOUT OVERRIDE */
+html.nxs-dark body,
+html.nxs-dark body * {
+    color: #FFFFFF !important;
+}
+
+html.nxs-dark body,
+html.nxs-dark .sidebar,
+html.nxs-dark main,
+html.nxs-dark .chat-area,
+html.nxs-dark .chat-messages,
+html.nxs-dark .input-area,
+html.nxs-dark .input-area *,
+html.nxs-dark .brand,
+html.nxs-dark .brand-logo,
+html.nxs-dark .chat-message,
+html.nxs-dark .chat-bubble,
+html.nxs-dark #output,
+html.nxs-dark #message,
+html.nxs-dark .nxs-settings-window,
+html.nxs-dark .nxs-settings-nav,
+html.nxs-dark .nxs-settings-content,
+html.nxs-dark #nxsAuthCard {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html.nxs-dark .brand-logo,
+html.nxs-dark .brand *,
+html.nxs-dark .sidebar svg,
+html.nxs-dark button svg,
+html.nxs-dark svg,
+html.nxs-dark svg * {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+html.nxs-dark .chat-message .chat-bubble,
+html.nxs-dark .input-area,
+html.nxs-dark .input-area input,
+html.nxs-dark #message {
+    border: none !important;
+    outline: none !important;
+}
+
+html.nxs-dark button,
+html.nxs-dark input,
+html.nxs-dark textarea {
+    color: #FFFFFF !important;
+    background: #000000 !important;
+    border-color: transparent !important;
+}
+
+html.nxs-dark .chat-message.user .chat-bubble,
+html.nxs-dark .chat-message.assistant .chat-bubble {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+\n</style>
 </head>
 
 <body>
@@ -2168,6 +2304,53 @@ console.log("NXS Firebase connected");
   cursor: pointer;
   font-weight: bold;
 }
+
+
+/* NXS DARK MODE — ACTUAL ELEMENT FIX */
+html.nxs-dark #modeTitle,
+html.nxs-dark .brand-logo,
+html.nxs-dark .nav-text,
+html.nxs-dark .nav-label,
+html.nxs-dark .nav-item,
+html.nxs-dark .brand,
+html.nxs-dark .status,
+html.nxs-dark .chat-message,
+html.nxs-dark .nexus-welcome,
+html.nxs-dark .input-area,
+html.nxs-dark #chatArea,
+html.nxs-dark #output {
+    color: #fff !important;
+    background: #000 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html.nxs-dark .nav-item svg,
+html.nxs-dark .brand svg,
+html.nxs-dark .send-button svg,
+html.nxs-dark button svg,
+html.nxs-dark .nav-item i {
+    color: #fff !important;
+    fill: #fff !important;
+    stroke: #fff !important;
+}
+
+html.nxs-dark #chatArea,
+html.nxs-dark #output,
+html.nxs-dark .input-area {
+    outline: none !important;
+    border: 0 !important;
+}
+
+html.nxs-dark .send-button,
+html.nxs-dark .new-chat,
+html.nxs-dark .collapse-btn,
+html.nxs-dark .nxs-settings-trigger {
+    background: #000 !important;
+    color: #fff !important;
+    border: 0 !important;
+}
+
 </style>
 
 <div class="nxs-settings-overlay" id="nxsSettingsOverlay">
@@ -2181,6 +2364,7 @@ console.log("NXS Firebase connected");
    <button class="nxs-settings-tab" data-page="memory">Data & Memory</button>
    <button class="nxs-settings-tab" data-page="privacy">Privacy & Security</button>
    <button class="nxs-settings-tab" data-page="account">Account</button>
+   <button class="nxs-settings-tab" data-page="about">About NEXUS</button>
   </nav>
   <section class="nxs-settings-content">
    <button class="nxs-settings-close" id="nxsCloseSettings">✕</button>
@@ -2207,7 +2391,8 @@ document.documentElement.classList.toggle("nxs-dark", localStorage.getItem("nxs-
  personalization:["Personalization","Shape how NEXUS responds.","Response preferences"],
  memory:["Data & Memory","Manage your conversations and saved data.","Conversation history is stored in your account"],
  privacy:["Privacy & Security","Your account security and privacy.","Your conversations are protected by your account access"],
- account:["Account","Your NEXUS account.","Manage your sign-in and profile through your account controls"]
+ account:["Account","Your NEXUS account.","Manage your sign-in and profile through your account controls"],
+ about:["About NEXUS","Built with ambition. Powered by intelligence.",""]
  };
  document.getElementById("nxsOpenSettings")?.addEventListener("click",()=>{
   overlay.style.display="flex";
@@ -2224,7 +2409,31 @@ document.documentElement.classList.toggle("nxs-dark", localStorage.getItem("nxs-
    tab.classList.add("active");
    const [title,description,detail]=pages[tab.dataset.page];
 
-   if (tab.dataset.page === "appearance") {
+   if (tab.dataset.page === "about") {
+    page.innerHTML = `
+     <h2>About NEXUS</h2>
+     <p>Built with ambition. Powered by intelligence.</p>
+     <div class="nxs-settings-option">
+      <strong>Our Story</strong>
+      <span>NEXUS is a personal AI assistant created by two teenage developers passionate about technology and artificial intelligence.</span>
+     </div>
+     <div class="nxs-settings-option">
+      <strong>Founders & Developers</strong>
+      <span>Aarav Singh<br>Rananjay Singh Rana</span>
+     </div>
+     <div class="nxs-settings-option">
+      <strong>Our Mission</strong>
+      <span>Making AI useful, accessible and easy to interact with.</span>
+     </div>
+     <div class="nxs-settings-option">
+      <strong>Development</strong>
+      <span>Built using freely available tools and services, without spending money on development.</span>
+     </div>
+     <div class="nxs-settings-option">
+      <strong>Our Vision</strong>
+      <span>To keep learning, building and making NEXUS better every day.</span>
+     </div>`;
+   } else if (tab.dataset.page === "appearance") {
     page.innerHTML = `
      <h2>Appearance</h2>
      <p>Customize how your NEXUS workspace looks.</p>
