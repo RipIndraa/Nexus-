@@ -2013,6 +2013,9 @@ async function generateNXSImage(promptText) {
     }
 }
 
+let chatMessages = [];
+let nxsConversationHistory = [];
+
 async function refreshRecentChats() {
     const list = document.getElementById("recentChats");
     if (!list || !currentUser) return;
@@ -2051,7 +2054,7 @@ async function refreshRecentChats() {
                     if (currentChatId === chat.id) {
                         currentChatId = null;
                         chatMessages = [];
-                        history = [];
+                        nxsConversationHistory = [];
                         document.getElementById("output").textContent =
                             "Hello. I'm NEXUS. What would you like to explore?";
                     }
@@ -2076,6 +2079,8 @@ let currentUser = null;
 
 let currentChatId = null;
 
+let isListening = false;
+
 let recognition = null;
 
 async function handleNXSAuthChange(user) {
@@ -2091,7 +2096,7 @@ async function openConversation(chatId) {
         if (!chat) return;
         currentChatId = chatId;
         chatMessages = Array.isArray(chat.messages) ? chat.messages : [];
-        history = chatMessages.slice(-20);
+        nxsConversationHistory = chatMessages.slice(-20);
         const output = document.getElementById("output");
         output.innerHTML = "";
         chatMessages.forEach(m => addChatMessage(m.role, m.content));
@@ -2131,6 +2136,15 @@ function addChatMessage(role, content) {
 
 
 
+
+function setStatus(message, state = "") {
+    const status = document.getElementById("systemStatus");
+    if (status) status.innerText = message;
+
+    const indicator = document.getElementById("statusIndicator");
+    if (indicator) indicator.className = state;
+}
+
 async function sendCommand(text) {
     const box = document.getElementById("message");
     const message = (text || box.value).trim();
@@ -2166,7 +2180,7 @@ async function sendCommand(text) {
             },
             body: JSON.stringify({
                 message: message,
-                history: history
+                history: nxsConversationHistory
             })
         });
 
@@ -2178,9 +2192,9 @@ async function sendCommand(text) {
 
         const reply = data.reply || "I received an empty response.";
 
-        history.push({ role: "user", content: message });
-        history.push({ role: "assistant", content: reply });
-        history = history.slice(-20);
+        nxsConversationHistory.push({ role: "user", content: message });
+        nxsConversationHistory.push({ role: "assistant", content: reply });
+        nxsConversationHistory = nxsConversationHistory.slice(-20);
 
         thinkingBubble.textContent = reply;
 
