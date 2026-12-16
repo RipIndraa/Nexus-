@@ -1301,10 +1301,74 @@ html.nxs-dark .chat-message.assistant .chat-bubble {
     color: #FFFFFF !important;
     border: none !important;
 }
+\n
+#nxs-final-splash{position:fixed;inset:0;width:100vw;height:100vh;min-height:100dvh;z-index:999999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transition:opacity 1s ease;overflow:hidden}
+#nxs-final-splash.fade-out{opacity:0;pointer-events:none}
+.nxs-logo-core{width:min(280px,72vw);filter:drop-shadow(0 0 15px #584bff);animation:nxs-breathe 2.2s ease-in-out infinite}
+.nxs-plasma{fill:none;stroke:url(#nxs-energy);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:12 9;animation:nxs-flow 1.1s linear infinite}
+.nxs-orbit{fill:none;stroke:#7665ff;stroke-width:1.5;opacity:.65}
+.nxs-node{fill:#a99aff;filter:url(#nxs-glow);animation:nxs-pulse 1.4s ease-in-out infinite alternate}
+.nxs-brand{font:700 35px Arial,sans-serif;letter-spacing:9px;color:#f4f1ff;margin-top:18px;text-shadow:0 0 18px #6755ff}
+.nxs-subbrand{font:11px Arial,sans-serif;letter-spacing:6px;color:#aaa4d5;margin-top:10px}
+@keyframes nxs-breathe{0%,100%{transform:scale(.96)}50%{transform:scale(1.045)}}
+@keyframes nxs-flow{to{stroke-dashoffset:-42}}
+@keyframes nxs-pulse{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.nxs-logo-core,.nxs-plasma,.nxs-node{animation:none}}
 \n</style>
+
+<style id="nxs-splash-fix">
+html:has(#nxs-final-splash), body:has(#nxs-final-splash) {
+    overflow: hidden !important;
+}
+#nxs-final-splash {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2147483647 !important;
+    background: #000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    opacity: 1;
+    visibility: visible !important;
+}
+#nxs-final-splash.fade-out {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 1s ease !important;
+}
+</style>
+
 </head>
 
-<body>
+<body>\n
+<div id="nxs-final-splash" aria-label="NEXUS AI Assistant">
+<svg class="nxs-logo-core" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="nxs-energy"><stop stop-color="#238dff"/><stop offset=".5" stop-color="#a34cff"/><stop offset="1" stop-color="#35baff"/></linearGradient>
+<filter id="nxs-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g class="nxs-orbit"><circle cx="160" cy="90" r="56"/><path d="M119 51L160 34L201 51L216 90L201 129L160 146L119 129L104 90Z"/></g>
+<g class="nxs-plasma">
+<path d="M160 34L119 51L104 90L119 129L160 146L201 129L216 90L201 51Z"/>
+<path d="M119 51L201 129M201 51L119 129M104 90L216 90M160 34L160 146"/>
+</g>
+<g class="nxs-node">
+<circle cx="160" cy="34" r="7"/><circle cx="119" cy="51" r="7"/><circle cx="201" cy="51" r="7"/><circle cx="104" cy="90" r="7"/><circle cx="216" cy="90" r="7"/><circle cx="119" cy="129" r="7"/><circle cx="201" cy="129" r="7"/><circle cx="160" cy="146" r="7"/><circle cx="160" cy="90" r="13"/>
+</g>
+</svg>
+<div class="nxs-brand">NEXUS</div>
+<div class="nxs-subbrand">AI ASSISTANT</div>
+</div>
+
 <button id="nxsAccountBtn">Account / Sign in</button>
 
 <div id="nxsAuthOverlay">
@@ -1627,15 +1691,25 @@ html.nxs-dark .chat-message.assistant .chat-bubble {
         <span>＋</span><span class="nav-text">New conversation</span>
     </button>
 
-    <div class="nav-section">
-        <div class="nav-label">WORKSPACE</div>
-        <button class="nav-item active" id="textModeBtn" onclick="switchMode('text')">
-            <span>▤</span><span class="nav-text">NEXUS TEXT</span>
-        </button>
-        <button class="nav-item" id="voiceModeBtn" onclick="switchMode('voice')">
-            <span>◉</span><span class="nav-text">NEXUS VOICE</span>
-        </button>
-    </div>
+<div class="nav-section">
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-item active" id="textModeBtn" onclick="switchMode('text')">
+        <span>▤</span><span class="nav-text">NEXUS TEXT</span>
+    </button>
+
+    <button class="nav-item" id="voiceModeBtn" onclick="switchMode('voice')">
+        <span>◉</span><span class="nav-text">NEXUS VOICE</span>
+    </button>
+
+    <button class="nav-item" id="imageStudioBtn" onclick="openImageStudio()">
+        <span>✧</span><span class="nav-text">IMAGE STUDIO</span>
+    </button>
+
+    <button class="nav-item" id="codingStudioBtn" onclick="openCodingStudio()">
+        <span>⌘</span><span class="nav-text">CODING STUDIO</span>
+    </button>
+</div>
 
     <div class="nav-section recent-section">
         <div class="nav-label">RECENT CONVERSATIONS</div>
@@ -1709,7 +1783,10 @@ html.nxs-dark .chat-message.assistant .chat-bubble {
 "use strict";
 
 function switchMode(mode) {
+    document.body.classList.remove("image-studio-mode", "coding-studio-mode");
     document.body.classList.toggle("voice-mode", mode === "voice");
+    document.getElementById("message").placeholder =
+        mode === "voice" ? "Speak to NXS..." : "Message NXS...";
     document.getElementById("modeTitle").innerText =
         mode === "voice" ? "NEXUS VOICE" : "NEXUS TEXT";
     document.getElementById("textModeBtn").classList.toggle("active", mode === "text");
@@ -1719,59 +1796,222 @@ function switchMode(mode) {
     }
 }
 
-function toggleSidebar() {
-    const sidebar = document.getElementById("sidebar");
-    if (window.innerWidth <= 700) {
-        sidebar.classList.toggle("mobile-open");
-    } else {
-        sidebar.classList.toggle("collapsed");
+
+
+function openCodingStudio() {
+    document.body.classList.remove("voice-mode", "image-studio-mode");
+    document.getElementById("message").placeholder =
+        "Describe the code or project you want to build...";
+    document.body.classList.add("coding-studio-mode");
+
+    ["textModeBtn", "voiceModeBtn", "imageStudioBtn"].forEach(id =>
+        document.getElementById(id)?.classList.remove("active")
+    );
+    document.getElementById("codingStudioBtn")?.classList.add("active");
+
+    document.getElementById("modeTitle").innerText = "NXS CODING STUDIO";
+    document.getElementById("message").placeholder =
+        "Describe the code or project you want to build...";
+
+    document.getElementById("output").innerHTML = `
+        <div style="max-width:1000px;margin:30px auto;padding:20px;">
+            <h1 style="text-align:center;">⌘ NXS CODING STUDIO</h1>
+            <p style="text-align:center;opacity:.7;">Build. Debug. Understand. Create.</p>
+            <div id="codingResult" style="margin:30px 0;white-space:pre-wrap;"></div>
+        </div>`;
+}
+
+async function sendCodingCommand(message) {
+    const result = document.getElementById("codingResult");
+    result.textContent = "NXS IS WORKING ON YOUR CODE...";
+    try {
+        const response = await fetch("/api/code", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message, history: window.codingHistory || []})
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || data.reply || "Code request failed.");
+        const reply = data.reply || data.code || data.response || "No code was returned.";
+        window.codingHistory = window.codingHistory || [];
+        window.codingHistory.push(
+            {role: "user", content: message},
+            {role: "assistant", content: reply}
+        );
+        window.codingHistory = window.codingHistory.slice(-20);
+        result.textContent = reply;
+    } catch (error) {
+        result.textContent = "CODING ERROR: " + error.message;
     }
 }
 
-function newConversation() {
-    if (typeof stopVoice === "function") stopVoice();
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+function openImageStudio() {
+    document.body.classList.remove("voice-mode", "coding-studio-mode");
+    document.body.classList.add("image-studio-mode");
+    document.getElementById("codingStudioBtn")?.classList.remove("active");
+    document.getElementById("message").placeholder =
+        "Describe the image you want to create...";
+    document.getElementById("modeTitle").innerText = "NXS IMAGE STUDIO";
+    document.getElementById("textModeBtn").classList.remove("active");
+    document.getElementById("voiceModeBtn").classList.remove("active");
+    document.getElementById("imageStudioBtn").classList.add("active");
 
-    history = [];
-    chatMessages = [];
-    currentChatId = null;
+    window.currentNXSImageChatId = null;
+    window.NXSImageSessionTitle = null;
 
-    document.getElementById("output").innerText =
-        "Hello. I'm NEXUS. What would you like to explore?";
-    document.getElementById("responseLabel").innerText = "NEXUS RESPONSE";
-    document.getElementById("message").value = "";
-    document.getElementById("systemStatus").innerText = "SYSTEM ONLINE";
-    if (typeof setStatus === "function") setStatus("READY WHEN YOU ARE");
+    document.getElementById("output").innerHTML = `
+        <div style="max-width:850px;margin:30px auto;padding:15px;">
+            <h1 style="text-align:center;">NXS IMAGE STUDIO</h1>
+            <p style="text-align:center;opacity:.7;">Create. Refine. Create again.</p>
+            <div id="imageResult" style="display:flex;flex-direction:column;gap:25px;margin:30px 0;"></div>
+</div>`;
+}
 
-    if (window.innerWidth <= 700) {
-        document.getElementById("sidebar").classList.remove("mobile-open");
+function compressNXSImage(source) {
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+            const scale = Math.min(1, 1024 / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(image.width * scale);
+            canvas.height = Math.round(image.height * scale);
+            canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        image.onerror = reject;
+        image.src = source;
+    });
+}
+
+async function openImageStudioChat(chatId) {
+    if (!currentUser || !window.NXSChatStore) return;
+
+    try {
+        const images = await window.NXSChatStore.loadImages(chatId);
+        window.currentNXSImageChatId = chatId;
+
+        const chat = await window.NXSChatStore.loadChat(chatId);
+        window.NXSImageSessionTitle = chat?.title || "NXS Image Studio";
+
+        document.body.classList.remove("voice-mode", "coding-studio-mode");
+        document.body.classList.add("image-studio-mode");
+        document.getElementById("codingStudioBtn")?.classList.remove("active");
+        document.getElementById("message").placeholder =
+            "Describe another image you want to create...";
+        document.getElementById("modeTitle").innerText = "NXS IMAGE STUDIO";
+        document.getElementById("textModeBtn").classList.remove("active");
+        document.getElementById("voiceModeBtn").classList.remove("active");
+        document.getElementById("imageStudioBtn").classList.add("active");
+
+        document.getElementById("output").innerHTML = `
+            <div style="max-width:850px;margin:30px auto;padding:15px;">
+                <h1 style="text-align:center;">NXS IMAGE STUDIO</h1>
+                <p style="text-align:center;opacity:.7;">Your saved creations.</p>
+                <div id="imageResult" style="display:flex;flex-direction:column;gap:25px;margin:30px 0;"></div>
+</div>`;
+
+        const result = document.getElementById("imageResult");
+        for (const entry of images) {
+            const card = document.createElement("div");
+            card.style.cssText = "padding:16px;border-radius:14px;background:rgba(128,128,128,.08);";
+            const description = document.createElement("p");
+            description.textContent = entry.prompt || "Generated image";
+            const img = document.createElement("img");
+            img.src = entry.image;
+            img.alt = entry.prompt || "NXS generated image";
+            img.style.cssText = "display:block;width:100%;max-width:700px;border-radius:12px;margin-top:14px;";
+            const download = document.createElement("a");
+            download.href = entry.image;
+            download.download = "NXS-image-" + entry.id + ".jpg";
+            download.textContent = "⬇ Download image";
+            download.style.cssText = "display:inline-block;margin-top:12px;color:inherit;";
+            card.append(description, img, download);
+            result.appendChild(card);
+        }
+    } catch (error) {
+        console.error("Could not reopen Image Studio session:", error);
+        alert("Could not load this Image Studio session.");
     }
 }
 
+async function generateNXSImage(promptText) {
+    const box = document.getElementById("message");
+    const result = document.getElementById("imageResult");
+    const prompt = (promptText || box.value).trim();
 
+    if (!prompt) return;
+    if (!currentUser) {
+        alert("Sign in to save your Image Studio creations to Recent.");
+        return;
+    }
 
-let recognition = null;
-let isListening = false;
+    box.value = "";
 
-function setStatus(text, state = "") {
-    document.getElementById("statusText").innerText = text;
+    const card = document.createElement("div");
+    card.style.cssText = "padding:16px;border-radius:14px;background:rgba(128,128,128,.08);";
+    const description = document.createElement("p");
+    description.textContent = prompt;
+    const status = document.createElement("p");
+    status.textContent = "NXS is creating your image... ✨";
+    card.append(description, status);
+    result.appendChild(card);
 
-    const orb = document.getElementById("orb");
-    const container = document.getElementById("orbContainer");
+    try {
+        const response = await fetch("/api/generate-image", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({prompt})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.image) {
+            throw new Error(data.error || "Image generation failed.");
+        }
 
-    orb.classList.remove("listening", "thinking");
-    container.classList.toggle("active", !!state);
+        const img = document.createElement("img");
+        img.src = data.image;
+        img.alt = prompt;
+        img.style.cssText = "display:block;width:100%;max-width:700px;border-radius:12px;margin-top:14px;";
+        card.appendChild(img);
 
-    if (state) {
-        orb.classList.add(state);
+        const download = document.createElement("a");
+        download.href = data.image;
+        download.download = "NXS-image-" + Date.now() + ".jpg";
+        download.textContent = "⬇ Download image";
+        download.style.cssText = "display:inline-block;margin-top:12px;color:inherit;";
+        card.appendChild(download);
+
+        status.textContent = "Image created! Saving to Recent...";
+
+        if (!window.currentNXSImageChatId) {
+            window.currentNXSImageChatId = window.NXSChatStore.newChatId();
+            window.NXSImageSessionTitle = prompt.slice(0, 60);
+        }
+
+        const chatId = window.currentNXSImageChatId;
+        await window.NXSChatStore.saveChat(chatId, {
+            type: "image",
+            title: window.NXSImageSessionTitle || "NXS Image Studio",
+            updatedAt: Date.now()
+        });
+
+        const savedImage = await compressNXSImage(data.image);
+        await window.NXSChatStore.saveImage(chatId, {
+            id: Date.now().toString() + "-" + Math.random().toString(36).slice(2),
+            prompt,
+            image: savedImage,
+            createdAt: Date.now()
+        });
+
+        status.textContent = "Image created and saved to Recent! ✓";
+        await refreshRecentChats();
+
+    } catch (error) {
+        console.error("Image Studio error:", error);
+        status.textContent = "Error: " + error.message;
+    } finally {
+        box.focus();
     }
 }
-
-let history = [];
-
-let chatMessages = [];
-let currentChatId = null;
-let currentUser = null;
 
 async function refreshRecentChats() {
     const list = document.getElementById("recentChats");
@@ -1792,7 +2032,7 @@ async function refreshRecentChats() {
             item.type = "button";
             item.className = "recent-chat-item";
             item.textContent = chat.title || "New conversation";
-            item.onclick = () => openConversation(chat.id);
+            item.onclick = () => chat.type === "image" ? openImageStudioChat(chat.id) : openConversation(chat.id);
 
             const remove = document.createElement("button");
             remove.type = "button";
@@ -1831,6 +2071,12 @@ async function refreshRecentChats() {
         console.error("Recent chats error:", error);
     }
 }
+
+let currentUser = null;
+
+let currentChatId = null;
+
+let recognition = null;
 
 async function handleNXSAuthChange(user) {
     currentUser = user || null;
@@ -1890,6 +2136,17 @@ async function sendCommand(text) {
     const message = (text || box.value).trim();
 
     if (!message) return;
+
+    if (document.body.classList.contains("image-studio-mode")) {
+        stopRecognitionOnly();
+        return generateNXSImage(message);
+    }
+
+    if (document.body.classList.contains("coding-studio-mode")) {
+        box.value = "";
+        stopRecognitionOnly();
+        return sendCodingCommand(message);
+    }
 
     box.value = "";
     stopRecognitionOnly();
@@ -2207,6 +2464,23 @@ window.NXSChatStore = {
         const snap = await getDoc(ref);
         return snap.exists() ? snap.data() : null;
     },
+    async saveImage(chatId, imageData) {
+        const ref = doc(
+            db, "users", auth.currentUser.uid, "chats", chatId,
+            "images", imageData.id
+        );
+        await setDoc(ref, imageData);
+    },
+
+    async loadImages(chatId) {
+        const ref = collection(
+            db, "users", auth.currentUser.uid, "chats", chatId, "images"
+        );
+        const q = query(ref, orderBy("createdAt", "asc"));
+        const snap = await getDocs(q);
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+
     async deleteChat(chatId) {
         const ref = doc(db, "users", auth.currentUser.uid, "chats", chatId);
         await deleteDoc(ref);
@@ -2475,7 +2749,18 @@ document.documentElement.classList.toggle("nxs-dark", localStorage.getItem("nxs-
 })();
 </script>
 
-</body>
+
+<script>
+window.addEventListener("load", function(){
+ const splash=document.getElementById("nxs-final-splash");
+ if(!splash)return;
+ setTimeout(()=>{
+   splash.classList.add("fade-out");
+   setTimeout(()=>splash.remove(),1100);
+ },3000);
+});
+</script>
+\n</body>
 </html>
 
 <!-- WRITE TEST -->
