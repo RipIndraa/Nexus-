@@ -103,7 +103,8 @@ def chat():
         return jsonify({"reply": "Gemini connection error. Check Terminal for details."}), 500
 
     except Exception as e:
-        print("JARVIS ERROR:", str(e))
+        import traceback
+        traceback.print_exc()
         return jsonify({"reply": "JARVIS encountered an error. Check Terminal."}), 500
 
 
